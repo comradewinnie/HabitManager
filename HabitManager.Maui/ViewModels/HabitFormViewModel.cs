@@ -1,8 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HabitManager.Domain;
-using HabitManager.Maui.Data;
-using HabitManager.Maui.Helpers;
+using HabitManager.Shared.Services;
+using HabitManager.Shared.Helpers;
 using HabitManager.Models;
 
 namespace HabitManager.Maui.ViewModels

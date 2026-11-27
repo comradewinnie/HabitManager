@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using HabitManager.Domain;
-using HabitManager.Maui.Data;
+using HabitManager.Shared.Services;
 using HabitManager.Shared.Mappings;
 using System.Collections.ObjectModel;
 

@@ -1,4 +1,4 @@
-﻿namespace HabitManager.Maui.Data
+﻿namespace HabitManager.Shared.Services
 {
     public class TestUserService : IUserService
     {

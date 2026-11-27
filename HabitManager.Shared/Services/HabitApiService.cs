@@ -1,9 +1,8 @@
 ﻿using HabitManager.Models;
 using System.Diagnostics;
-using System.Net;
 using System.Net.Http.Json;
 
-namespace HabitManager.Maui.Data
+namespace HabitManager.Shared.Services
 {
     public class HabitApiService : IHabitProvider  // adaptēts pēc "UzdevumuParvaldnieks" piemēra
     {

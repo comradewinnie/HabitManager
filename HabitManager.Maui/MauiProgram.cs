@@ -1,4 +1,4 @@
-﻿using HabitManager.Maui.Data;
+﻿using HabitManager.Shared.Services;
 using HabitManager.Maui.ViewModels;
 using HabitManager.Maui.Views;
 using Microsoft.Extensions.Logging;

@@ -1,6 +1,6 @@
 ﻿using HabitManager.Models;
 
-namespace HabitManager.Maui.Data
+namespace HabitManager.Shared.Services
 {
     public interface IHabitProvider   // adaptēts pēc "UzdevumuParvaldnieks" piemēra
     {

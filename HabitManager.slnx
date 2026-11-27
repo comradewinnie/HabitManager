@@ -11,4 +11,5 @@
   <Project Path="HabitManager.Models/HabitManager.Models.csproj" />
   <Project Path="HabitManager.Shared/HabitManager.Shared.csproj" Id="84c2c55b-915a-438e-8fb0-99bfebfd1fa1" />
   <Project Path="HabitManager.WebApi/HabitManager.WebApi.csproj" Id="1bc3386f-cba8-46db-98b5-8496d06a31cb" />
+  <Project Path="HabitManager.WebApp/HabitManager.WebApp.csproj" Id="4405bb99-592c-4d79-ba71-fd156f6dab40" />
 </Solution>

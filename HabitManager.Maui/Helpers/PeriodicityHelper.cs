@@ -1,4 +1,4 @@
-﻿namespace HabitManager.Maui.Helpers
+﻿namespace HabitManager.Shared.Helpers
 {
     public static class PeriodicityHelper
     {

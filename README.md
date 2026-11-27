@@ -45,6 +45,7 @@ Projekta izstrādes laikā tika izmantots:
 2) Paskatīties, kāda ir MAUI lietotnes failu struktūra un saturs.
 3) Paskatīties, kā izskatās API endpointi.
 4) Paskatīties, kā izskatās API klients.
+5) Paskatīties, kāda ir ASP.NET Core MVC lietotnes failu struktūra un saturs.
 
 - lekciju prezentācijas šādām vajadzībām:
 
