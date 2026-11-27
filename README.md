@@ -39,6 +39,7 @@ Projekta izstrādes laikā tika izmantots:
 31) Saprast, ka, pārejot no JSON uz DB, vairs neder viena metode UpdateTestHabit no DataGenerator visa ieraduma pārrakstīšanai.
 32) Saprast, kāpēc negrib pievienoties jauns izpildes ieraksts, ja ID ģenerējas klienta pusē, nevis datubāzē.
 33) Pajautāt, ar ko TempData atšķiras no ViewBag.
+34) Saģenerēt tīmekļa vietnes CSHTML lapas pēc manu MAUI skatu piemēra.
 
 - kursa GitHub repozitorijs "UzdevumuParvaldnieks" šādām vajadzībām:
 

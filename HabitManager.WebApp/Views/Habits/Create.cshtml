@@ -1,0 +1,20 @@
+@* saģenerēja MI *@
+
+@model HabitFormModel
+@{
+    ViewData["Title"] = "Habit Form";
+}
+
+<form asp-action="Create" method="post" class="p-2">
+    @Html.AntiForgeryToken()
+    <partial name="_HabitFormFields" model="Model" />
+
+    <div class="row g-2 mt-2">
+        <div class="col-6 d-grid">
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+        <div class="col-6 d-grid">
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </div>
+</form>

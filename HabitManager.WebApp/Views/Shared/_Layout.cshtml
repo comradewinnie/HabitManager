@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - HabitManager.WebApp</title>
+    <title>@ViewData["Title"]</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -11,20 +11,29 @@
 </head>
 <body>
     <header>
+        @* MI pateica, kā izcelt aktīvu lapu navbarā *@
+        @{
+            var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
+            var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+        }
+
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">HabitManager.WebApp</a>
+            <div class="container-fluid gap-3 justify-content-between">
+                <h1 class="navbar-brand m-0 p-2">HabitManager</h1>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse flex-grow-0">
+                    <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link @(currentController == "Habits" && currentAction == "Index" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Habits" asp-action="Index">Uncompleted</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link @(currentController == "Habits" && currentAction == "Completed" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Habits" asp-action="Completed">Completed Today</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Habits" && currentAction == "Archived" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Habits" asp-action="Archived">Archived</a>
                         </li>
                     </ul>
                 </div>
@@ -33,18 +42,44 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+            @* pievienojam šeit, jo darbojas visās lapās *@
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - HabitManager.WebApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+@* MI pateica, kā pievienot ielādes stāvokli *@
+<script>
+    document.addEventListener("submit", function (e) {
+        const form = e.target;
+        const btn = form.querySelector("button[type='submit']");
+        if (!btn || btn.disabled) return;
+
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>`;
+    });
+</script>
 </body>
 </html>
+

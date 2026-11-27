@@ -1,0 +1,66 @@
+@* saģenerēja MI *@
+
+@model Habit
+@{
+    ViewData["Title"] = "Habit Details";
+    var archiveButtonText = Model.Status == Status.Archived ? "Back from Archive" : "To Archive";
+    var periodicity = Model.Periodicity is { Count: > 0 } ? Model.Periodicity.ToNormalString() : "No schedule";
+}
+
+<div class="p-2">
+    <div class="d-flex flex-column gap-1">
+        <h2 class="mb-0">@Model.Title</h2>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <div class="text-muted">@Model.Description</div>
+        }
+
+        <div>@periodicity</div>
+        <div>@Model.Status</div>
+        <div class="small">Created At: @Model.CreatedAt.ToString("dd.MM.yyyy")</div>
+        <div class="small mb-3">Updated At: @Model.UpdatedAt.ToString("dd.MM.yyyy")</div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <form asp-action="ToggleStatus" asp-route-id="@Model.Id" method="post" class="d-grid">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = Model.Id })" />
+                <button type="submit" class="btn btn-primary">@archiveButtonText</button>
+            </form>
+        </div>
+
+        <div class="col-md-4 d-grid">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Edit</a>
+        </div>
+
+        <div class="col-md-4">
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-grid" onsubmit="return confirm('Are you sure you want to delete &quot;@Model.Title&quot;?');">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+    <h4 class="mt-4 mb-2">Completion History</h4>
+
+    @if (Model.History is null || !Model.History.Any())
+    {
+        <div class="text-muted text-center my-3">No completion history yet.</div>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-2">
+            @foreach (var record in Model.History)
+            {
+                <div class="p-2 d-flex align-items-center gap-2">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle border border-2 border-success text-success small fw-bold" style="width: 18px; height: 18px;"><small>&#10003;</small></span>
+                    <span class="small">@record.CompletedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                </div>
+            }
+        </div>
+    }
+</div>
