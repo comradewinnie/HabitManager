@@ -38,6 +38,7 @@ Projekta izstrādes laikā tika izmantots:
 30) Uzzināt, kā veikt migrācijas automātiski.
 31) Saprast, ka, pārejot no JSON uz DB, vairs neder viena metode UpdateTestHabit no DataGenerator visa ieraduma pārrakstīšanai.
 32) Saprast, kāpēc negrib pievienoties jauns izpildes ieraksts, ja ID ģenerējas klienta pusē, nevis datubāzē.
+33) Pajautāt, ar ko TempData atšķiras no ViewBag.
 
 - kursa GitHub repozitorijs "UzdevumuParvaldnieks" šādām vajadzībām:
 

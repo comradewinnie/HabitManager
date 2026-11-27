@@ -68,9 +68,9 @@ namespace HabitManager.Maui.ViewModels
 
             try
             {
-                if (DateTime.TryParse(date, out DateTime selectedDate) && TimeSpan.TryParse(time, out TimeSpan selectedTime))
+                if (DateOnly.TryParse(date, out DateOnly selectedDate) && TimeOnly.TryParse(time, out TimeOnly selectedTime))
                 {
-                    DateTime selectedDateTime = selectedDate.Date.Add(selectedTime);  // MI ieteica, kā apvienot datumu ar laiku
+                    DateTime selectedDateTime = selectedDate.ToDateTime(selectedTime);  // MI ieteica, kā apvienot datumu ar laiku
 
                     var dto = new MarkHabitAsCompleteDto(
                         HabitId: hb.Id,
