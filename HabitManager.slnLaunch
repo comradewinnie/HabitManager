@@ -1,0 +1,52 @@
+[
+  {
+    "Name": "API + MAUI",
+    "Projects": [
+      {
+        "Path": "HabitManager.WebApi\\HabitManager.WebApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "HabitManager.Maui\\HabitManager.Maui.csproj",
+        "Action": "Start",
+        "DebugTarget": "Samsung SM-A356B (Android 16.0 - API 36)"
+      }
+    ]
+  },
+  {
+    "Name": "API + Website + MAUI",
+    "Projects": [
+      {
+        "Path": "HabitManager.WebApi\\HabitManager.WebApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "HabitManager.WebApp\\HabitManager.WebApp.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "HabitManager.Maui\\HabitManager.Maui.csproj",
+        "Action": "Start",
+        "DebugTarget": "Samsung SM-A356B (Android 17.0 - API 37)"
+      }
+    ]
+  },
+  {
+    "Name": "API + Website",
+    "Projects": [
+      {
+        "Path": "HabitManager.WebApi\\HabitManager.WebApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "HabitManager.WebApp\\HabitManager.WebApp.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      }
+    ]
+  }
+]

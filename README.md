@@ -1,6 +1,10 @@
-Rādās tikai savi (demo-user-1) ieradumi.
-Testēts uz Android.
-Datubāzes migrācija un testa datu pievienošana izpildās automātiski, palaižot HabitManager.WebApi projektu.
+* Rādās tikai savi (**demo-user-1**) ieradumi.
+* Lietotne testēta uz **Android**, vietne uz **Chrome**.
+* Datubāzes migrācija un testa datu pievienošana izpildās **automātiski**, palaižot HabitManager.WebApi projektu.
+* API serveris piesaistīts **0.0.0.0**.
+* MAUI lietotne sasniedz API pēc **datora, kurā darbojas API serveris, pašreizējās lokālās IP adreses** (atjaunot pirms palaišanas).
+* Tīmekļa vietne sasniedz API pēc **localhost**.
+* Tīmekļa vietnes adrese ir **localhost**.
 
 Projekta izstrādes laikā tika izmantots:
 
@@ -40,6 +44,7 @@ Projekta izstrādes laikā tika izmantots:
 32) Saprast, kāpēc negrib pievienoties jauns izpildes ieraksts, ja ID ģenerējas klienta pusē, nevis datubāzē.
 33) Pajautāt, ar ko TempData atšķiras no ViewBag.
 34) Saģenerēt tīmekļa vietnes CSHTML lapas pēc manu MAUI skatu piemēra.
+35) Uzzināt, kā veidot vietnes URL ar mazajiem burtiem.
 
 - kursa GitHub repozitorijs "UzdevumuParvaldnieks" šādām vajadzībām:
 
