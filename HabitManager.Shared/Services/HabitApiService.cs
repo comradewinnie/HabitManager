@@ -1,6 +1,8 @@
 ﻿using HabitManager.Models;
 using System.Diagnostics;
 using System.Net.Http.Json;
+using System.Net.Sockets;
+using static System.Net.WebRequestMethods;
 
 namespace HabitManager.Shared.Services
 {
@@ -29,6 +31,10 @@ namespace HabitManager.Shared.Services
             catch (HttpRequestException ex)  // ja problēmas ar tīklu
             {
                 Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+
+                if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })  // MI ieteica šo, lai tīmekļa vietnē kļūdas teksts būtu korekts
+                    throw new InvalidOperationException("Server unavailable. Please try later.");
+
                 throw new InvalidOperationException("Network error. Please check your internet connection.");
             }
             catch (TaskCanceledException ex)  // ja serveris neatbild
@@ -54,6 +60,10 @@ namespace HabitManager.Shared.Services
             catch (HttpRequestException ex)
             {
                 Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+
+                if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
+                    throw new InvalidOperationException("Server unavailable. Please try later.");
+
                 throw new InvalidOperationException("Network error. Please check your internet connection.");
             }
             catch (TaskCanceledException ex)
@@ -79,6 +89,10 @@ namespace HabitManager.Shared.Services
             catch (HttpRequestException ex)
             {
                 Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+
+                if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
+                    throw new InvalidOperationException("Server unavailable. Please try later.");
+
                 throw new InvalidOperationException("Network error. Please check your internet connection.");
             }
             catch (TaskCanceledException ex)
@@ -109,6 +123,10 @@ namespace HabitManager.Shared.Services
             catch (HttpRequestException ex)
             {
                 Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+
+                if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
+                    throw new InvalidOperationException("Server unavailable. Please try later.");
+
                 throw new InvalidOperationException("Network error. Please check your internet connection.");
             }
             catch (TaskCanceledException ex)
@@ -139,6 +157,10 @@ namespace HabitManager.Shared.Services
             catch (HttpRequestException ex)
             {
                 Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+
+                if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
+                    throw new InvalidOperationException("Server unavailable. Please try later.");
+
                 throw new InvalidOperationException("Network error. Please check your internet connection.");
             }
             catch (TaskCanceledException ex)
@@ -164,6 +186,10 @@ namespace HabitManager.Shared.Services
             catch (HttpRequestException ex)
             {
                 Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+
+                if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
+                    throw new InvalidOperationException("Server unavailable. Please try later.");
+
                 throw new InvalidOperationException("Network error. Please check your internet connection.");
             }
             catch (TaskCanceledException ex)
@@ -189,6 +215,10 @@ namespace HabitManager.Shared.Services
             catch (HttpRequestException ex)
             {
                 Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+
+                if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
+                    throw new InvalidOperationException("Server unavailable. Please try later.");
+
                 throw new InvalidOperationException("Network error. Please check your internet connection.");
             }
             catch (TaskCanceledException ex)
@@ -214,6 +244,10 @@ namespace HabitManager.Shared.Services
             catch (HttpRequestException ex)
             {
                 Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+
+                if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
+                    throw new InvalidOperationException("Server unavailable. Please try later.");
+
                 throw new InvalidOperationException("Network error. Please check your internet connection.");
             }
             catch (TaskCanceledException ex)

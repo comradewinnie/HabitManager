@@ -120,7 +120,7 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
         catch (InvalidOperationException ex)
         {
             ModelState.AddModelError(string.Empty, ex.Message);
-            return RedirectToAction(nameof(Index));
+            return View(model);
         }
     }
 

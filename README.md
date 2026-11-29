@@ -1,14 +1,16 @@
-* Rādās tikai savi (**demo-user-1**) ieradumi.
-* Lietotne testēta uz **Android**, vietne uz **Chrome**.
-* Datubāzes migrācija un testa datu pievienošana izpildās **automātiski**, palaižot HabitManager.WebApi projektu.
-* API serveris piesaistīts **0.0.0.0**.
-* MAUI lietotne sasniedz API pēc **datora, kurā darbojas API serveris, pašreizējās lokālās IP adreses** (atjaunot pirms palaišanas).
-* Tīmekļa vietne sasniedz API pēc **localhost**.
-* Tīmekļa vietnes adrese ir **localhost**.
+**Pieņēmumi:**
 
-Projekta izstrādes laikā tika izmantots:
+- Rādās tikai savi (demo-user-1) ieradumi.
+- MAUI lietotne testēta uz Android, tīmekļa vietne uz Chrome.
+- Datubāzes migrācija un testa datu pievienošana izpildās automātiski, palaižot HabitManager.WebApi projektu.
+- API serveris piesaistīts 0.0.0.0.
+- MAUI lietotne sasniedz API pēc <ins>datora, kurā darbojas API serveris, pašreizējās lokālās IP adreses</ins> (atjaunot pirms palaišanas).
+- Tīmekļa vietne sasniedz API pēc localhost.
+- Tīmekļa vietnes adrese ir localhost.
 
-- MI rīks Gemini šādām vajadzībām:
+**Projekta izstrādes laikā tika izmantots:**
+
+- **MI rīks Gemini šādām vajadzībām:**
 
 1) Uzzināt, kā ir pieņemts nosaukt projektus .NET risinājumā.
 2) Uzlabot koda kvalitāti atsevišķos failos (norādīts ar komentāriem šajos failos).
@@ -46,7 +48,7 @@ Projekta izstrādes laikā tika izmantots:
 34) Saģenerēt tīmekļa vietnes CSHTML lapas pēc manu MAUI skatu piemēra.
 35) Uzzināt, kā veidot vietnes URL ar mazajiem burtiem.
 
-- kursa GitHub repozitorijs "UzdevumuParvaldnieks" šādām vajadzībām:
+- **kursa GitHub repozitorijs "UzdevumuParvaldnieks" šādām vajadzībām:**
 
 1) Paskatīties, kā lasīt/rakstīt failā.
 2) Paskatīties, kāda ir MAUI lietotnes failu struktūra un saturs.
@@ -54,10 +56,12 @@ Projekta izstrādes laikā tika izmantots:
 4) Paskatīties, kā izskatās API klients.
 5) Paskatīties, kāda ir ASP.NET Core MVC lietotnes failu struktūra un saturs.
 
-- lekciju prezentācijas šādām vajadzībām:
+- **lekciju prezentācijas šādām vajadzībām:**
 
 1) Paskatīties, kā ieslēgt Swagger.
 
-TO DO:
+**TO DO:**
+
 1) Nerādīt vairākus DisplayAlert vienlaikus ar vienu un to pašu kļūdu.
 2) Atgriezt no servera kā kļūdu nevis pliku simbolu virkni, bet JSON objektu, līdz ar to noņemt .Trim('"').
+3) Izveidot vietnes un programmas dizainu vienā stilā (pogu krāsas, ielādes indikatori).
