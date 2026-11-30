@@ -59,7 +59,7 @@ namespace HabitManager.Shared.Services
             }
             catch (HttpRequestException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"DeleteHabitAsync error: {ex.Message}");
 
                 if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
                     throw new InvalidOperationException("Server unavailable. Please try later.");
@@ -68,7 +68,7 @@ namespace HabitManager.Shared.Services
             }
             catch (TaskCanceledException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"DeleteHabitAsync error: {ex.Message}");
                 throw new InvalidOperationException("Server unavailable. Please try later.");
             }
         }
@@ -88,7 +88,7 @@ namespace HabitManager.Shared.Services
             }
             catch (HttpRequestException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"GetHabitAsync error: {ex.Message}");
 
                 if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
                     throw new InvalidOperationException("Server unavailable. Please try later.");
@@ -97,7 +97,7 @@ namespace HabitManager.Shared.Services
             }
             catch (TaskCanceledException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"GetHabitAsync error: {ex.Message}");
                 throw new InvalidOperationException("Server unavailable. Please try later.");
             }
         }
@@ -122,7 +122,7 @@ namespace HabitManager.Shared.Services
             }
             catch (HttpRequestException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"GetHabitCompletionHistoryAsync error: {ex.Message}");
 
                 if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
                     throw new InvalidOperationException("Server unavailable. Please try later.");
@@ -131,7 +131,7 @@ namespace HabitManager.Shared.Services
             }
             catch (TaskCanceledException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"GetHabitCompletionHistoryAsync error: {ex.Message}");
                 throw new InvalidOperationException("Server unavailable. Please try later.");
             }
         }
@@ -156,7 +156,7 @@ namespace HabitManager.Shared.Services
             }
             catch (HttpRequestException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"GetUserHabitsAsync error: {ex.Message}");
 
                 if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
                     throw new InvalidOperationException("Server unavailable. Please try later.");
@@ -165,7 +165,7 @@ namespace HabitManager.Shared.Services
             }
             catch (TaskCanceledException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"GetUserHabitsAsync error: {ex.Message}");
                 throw new InvalidOperationException("Server unavailable. Please try later.");
             }
         }
@@ -185,7 +185,7 @@ namespace HabitManager.Shared.Services
             }
             catch (HttpRequestException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"MarkAsCompleteAsync error: {ex.Message}");
 
                 if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
                     throw new InvalidOperationException("Server unavailable. Please try later.");
@@ -194,7 +194,7 @@ namespace HabitManager.Shared.Services
             }
             catch (TaskCanceledException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"MarkAsCompleteAsync error: {ex.Message}");
                 throw new InvalidOperationException("Server unavailable. Please try later.");
             }
         }
@@ -214,7 +214,7 @@ namespace HabitManager.Shared.Services
             }
             catch (HttpRequestException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"ToggleHabitStatusAsync error: {ex.Message}");
 
                 if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
                     throw new InvalidOperationException("Server unavailable. Please try later.");
@@ -223,7 +223,7 @@ namespace HabitManager.Shared.Services
             }
             catch (TaskCanceledException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"ToggleHabitStatusAsync error: {ex.Message}");
                 throw new InvalidOperationException("Server unavailable. Please try later.");
             }
         }
@@ -243,7 +243,7 @@ namespace HabitManager.Shared.Services
             }
             catch (HttpRequestException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"UpdateHabitAsync error: {ex.Message}");
 
                 if (ex.InnerException is SocketException { SocketErrorCode: SocketError.ConnectionRefused })
                     throw new InvalidOperationException("Server unavailable. Please try later.");
@@ -252,7 +252,7 @@ namespace HabitManager.Shared.Services
             }
             catch (TaskCanceledException ex)
             {
-                Debug.WriteLine($"CreateHabitAsync error: {ex.Message}");
+                Debug.WriteLine($"UpdateHabitAsync error: {ex.Message}");
                 throw new InvalidOperationException("Server unavailable. Please try later.");
             }
         }

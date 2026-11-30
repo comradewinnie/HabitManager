@@ -47,6 +47,7 @@
 33) Pajautāt, ar ko TempData atšķiras no ViewBag.
 34) Saģenerēt tīmekļa vietnes CSHTML lapas pēc manu MAUI skatu piemēra.
 35) Uzzināt, kā veidot vietnes URL ar mazajiem burtiem.
+36) Izplānot, kā ievest sinhronizāciju manā arhitektūrā, un saģenerēt atbilstošo kodu.
 
 - **kursa GitHub repozitorijs "UzdevumuParvaldnieks" šādām vajadzībām:**
 
