@@ -30,6 +30,19 @@ namespace HabitManager.Data
                 .HasForeignKey(c => c.HabitId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            modelBuilder.Entity<User>()  // User lauku konfigurācija
+                .Property(u => u.Username)
+                .IsRequired()
+                .HasMaxLength(30);
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.PasswordHash)
+                .IsRequired();
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.RegisteredAt)
+                .IsRequired();
+
             modelBuilder.Entity<Habit>()  // Habit lauku konfigurācija
                 .Property(h => h.Id)
                 .ValueGeneratedOnAdd()

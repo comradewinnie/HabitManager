@@ -5,9 +5,10 @@ namespace HabitManager.Domain
     public class User
     {
         private string _id;
+        private string _username;
+        private string _passwordHash;
+        private DateTime _registeredAt;
         private List<Habit> _habits = new();  // MI pievienoja īpašību 1:M saitei EF Core
-        [JsonIgnore]
-        public IReadOnlyList<Habit> Habits => _habits;
 
         public string Id
         {
@@ -23,6 +24,47 @@ namespace HabitManager.Domain
                 _id = value;
             }
         }
+        public string Username
+        {
+            get
+            {
+                return _username;
+            }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value) || value.Length < 3 || value.Length > 30)
+                    throw new ArgumentException("Username must be between 3 and 30 characters long.");
+
+                _username = value;
+            }
+        }
+        public string PasswordHash
+        {
+            get => _passwordHash;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Password hash cannot be empty.");
+                
+                _passwordHash = value;
+            }
+        }
+        public DateTime RegisteredAt
+        {
+            get
+            {
+                return _registeredAt;
+            }
+            init
+            {
+                if (value > DateTime.Now)
+                    throw new ArgumentException("Registration date cannot be in the future.");
+
+                _registeredAt = value;
+            }
+        }
+        [JsonIgnore]
+        public IReadOnlyList<Habit> Habits => _habits;
 
         public User() { }
 
