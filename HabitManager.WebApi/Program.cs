@@ -51,7 +51,9 @@ app.MapGet("/api/users/{userId}/habits", async (string userId, IHabitRepository 
     {
         var domainHabits = await repository.GetUserHabitsAsync(userId);
         if (domainHabits == null)
-            return Results.NotFound("This user does not exist.");  // MI uzrakstīja tekstu kļūdai
+            return Results.Problem(
+                detail: "This user does not exist.",
+                statusCode: StatusCodes.Status404NotFound);  // MI piedāvāja atgriezt kļūdas kā JSON objektus
 
         var dtoHabits = domainHabits.Select(hb => hb.ToDto()).ToList();  // MI saīsināja manu garu pierakstu ar foreach
 
@@ -60,7 +62,9 @@ app.MapGet("/api/users/{userId}/habits", async (string userId, IHabitRepository 
     catch (Exception ex)
     {
         Debug.WriteLine($"GetUserHabitsAsync error: {ex.Message}");
-        return Results.InternalServerError("Failed to load habits on server. Try later.");
+        return Results.Problem(
+            detail: "Failed to load habits on server. Try later.",
+            statusCode: StatusCodes.Status500InternalServerError);
     }
 });
 
@@ -71,14 +75,18 @@ app.MapGet("/api/habits/{id}", async (Guid id, IHabitRepository repository) =>
     {
         var hb = await repository.GetHabitAsync(id);
         if (hb == null)
-            return Results.NotFound("This habit does not exist.");
+            return Results.Problem(
+                detail: "This habit does not exist.",
+                statusCode: StatusCodes.Status404NotFound);
 
         return Results.Ok(hb.ToDto());
     }
     catch (Exception ex)
     {
         Debug.WriteLine($"GetHabitAsync error: {ex.Message}");
-        return Results.InternalServerError("Failed to load habit on server. Try later.");
+        return Results.Problem(
+            detail: "Failed to load habit on server. Try later.",
+            statusCode: StatusCodes.Status500InternalServerError);
     }
 });
 
@@ -89,7 +97,9 @@ app.MapGet("/api/habits/{id}/completion-history", async (Guid id, IHabitReposito
     {
         var domainHistory = await repository.GetHabitCompletionHistoryAsync(id);
         if (domainHistory == null)
-            return Results.NotFound("This habit does not exist.");
+            return Results.Problem(
+                detail: "This habit does not exist.",
+                statusCode: StatusCodes.Status404NotFound);
 
         var dtoHistory = domainHistory.Select(record => record.ToDto()).ToList();
 
@@ -98,7 +108,9 @@ app.MapGet("/api/habits/{id}/completion-history", async (Guid id, IHabitReposito
     catch (Exception ex)
     {
         Debug.WriteLine($"GetHabitCompletionHistoryAsync error: {ex.Message}");
-        return Results.InternalServerError("Failed to load completion history on server. Try later.");
+        return Results.Problem(
+            detail: "Failed to load completion history on server. Try later.",
+            statusCode: StatusCodes.Status500InternalServerError);
     }
 });
 
@@ -114,12 +126,16 @@ app.MapPost("/api/habits", async (CreateHabitDto dto, IHabitRepository repositor
     }
     catch (ArgumentException ex)
     {
-        return Results.BadRequest(ex.Message);
+        return Results.Problem(
+            detail: ex.Message,
+            statusCode: StatusCodes.Status400BadRequest);
     }
     catch (Exception ex)
     {
         Debug.WriteLine($"AddHabitAsync error: {ex.Message}");
-        return Results.InternalServerError("Failed to create habit on server. Try later.");
+        return Results.Problem(
+            detail: "Failed to create habit on server. Try later.",
+            statusCode: StatusCodes.Status500InternalServerError);
     }
 });
 
@@ -131,16 +147,22 @@ app.MapPost("/api/habits/{id}/complete", async (MarkHabitAsCompleteDto dto, IHab
         if (await repository.AddCompletionRecordAsync(dto.HabitId, dto.CompletedAt))
             return Results.Ok();
         else
-            return Results.NotFound("This habit does not exist.");
+            return Results.Problem(
+                detail: "This habit does not exist.",
+                statusCode: StatusCodes.Status404NotFound);
     }
     catch (InvalidOperationException ex)
     {
-        return Results.BadRequest(ex.Message);
+        return Results.Problem(
+            detail: ex.Message,
+            statusCode: StatusCodes.Status400BadRequest);
     }
     catch (Exception ex)
     {
         Debug.WriteLine($"AddCompletionRecordAsync error: {ex.Message}");
-        return Results.InternalServerError("Failed to update habit on server. Try later.");
+        return Results.Problem(
+            detail: "Failed to update habit on server. Try later.",
+            statusCode: StatusCodes.Status500InternalServerError);
     }
 });
 
@@ -148,23 +170,31 @@ app.MapPost("/api/habits/{id}/complete", async (MarkHabitAsCompleteDto dto, IHab
 app.MapPut("/api/habits/{id}", async (Guid id, UpdateHabitDto dto, IHabitRepository repository) =>
 {
     if (id != dto.HabitId)  // MI pievienoja šo
-        return Results.BadRequest("ID mismatch.");
+        return Results.Problem(
+            detail: "ID mismatch.",
+            statusCode: StatusCodes.Status400BadRequest);
 
     try
     {
         if (await repository.UpdateHabitDetailsAsync(dto.HabitId, dto.Title, dto.Description, dto.Periodicity))
             return Results.Ok();
         else
-            return Results.NotFound("This habit does not exist.");
+            return Results.Problem(
+                detail: "This habit does not exist.",
+                statusCode: StatusCodes.Status404NotFound);
     }
     catch (ArgumentException ex)
     {
-        return Results.BadRequest(ex.Message);
+        return Results.Problem(
+            detail: ex.Message,
+            statusCode: StatusCodes.Status400BadRequest);
     }
     catch (Exception ex)
     {
         Debug.WriteLine($"UpdateHabitDetailsAsync error: {ex.Message}");
-        return Results.InternalServerError("Failed to update habit on server. Try later.");
+        return Results.Problem(
+            detail: "Failed to update habit on server. Try later.",
+            statusCode: StatusCodes.Status500InternalServerError);
     }
 });
 
@@ -176,12 +206,16 @@ app.MapPut("/api/habits/{id}/toggle-status", async (Guid id, IHabitRepository re
         if (await repository.UpdateHabitStatusAsync(id))
             return Results.Ok();
         else
-            return Results.NotFound("This habit does not exist.");
+            return Results.Problem(
+                detail: "This habit does not exist.",
+                statusCode: StatusCodes.Status404NotFound);
     }
     catch (Exception ex)
     {
         Debug.WriteLine($"UpdateHabitStatusAsync error: {ex.Message}");
-        return Results.InternalServerError("Failed to update habit on server. Try later.");
+        return Results.Problem(
+            detail: "Failed to update habit on server. Try later.",
+            statusCode: StatusCodes.Status500InternalServerError);
     }
 });
 
@@ -192,12 +226,17 @@ app.MapDelete("/api/habits/{id}", async (Guid id, IHabitRepository repository) =
     {
         if (await repository.DeleteHabitAsync(id))
             return Results.Ok();
-        else return Results.NotFound("This habit does not exist.");
+        else
+            return Results.Problem(
+                detail: "This habit does not exist.",
+                statusCode: StatusCodes.Status404NotFound);
     }
     catch (Exception ex)
     {
         Debug.WriteLine($"DeleteHabitAsync error: {ex.Message}");
-        return Results.InternalServerError("Failed to delete habit on server. Try later.");
+        return Results.Problem(
+            detail: "Failed to delete habit on server. Try later.",
+            statusCode: StatusCodes.Status500InternalServerError);
     }
 });
 

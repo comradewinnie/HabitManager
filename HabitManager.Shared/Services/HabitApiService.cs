@@ -1,8 +1,8 @@
 ﻿using HabitManager.Models;
+using HabitManager.Shared.Helpers;
 using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Net.Sockets;
-using static System.Net.WebRequestMethods;
 
 namespace HabitManager.Shared.Services
 {
@@ -24,8 +24,7 @@ namespace HabitManager.Shared.Services
                 if (response.IsSuccessStatusCode)  // ja bija izveidots
                     return true;
 
-                var errorMsg = await response.Content.ReadAsStringAsync();  // ja nebija izveidots
-                errorMsg = errorMsg.Trim('"');  // MI ieteica šo, lai nebūu pēdiņu sākumā un beigās, jo serveris atgriež kļūdu kā JSON
+                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);  // ja nebija izveidots
                 throw new InvalidOperationException(errorMsg);
             }
             catch (HttpRequestException ex)  // ja problēmas ar tīklu
@@ -53,8 +52,7 @@ namespace HabitManager.Shared.Services
                 if (response.IsSuccessStatusCode)
                     return true;
 
-                var errorMsg = await response.Content.ReadAsStringAsync();
-                errorMsg = errorMsg.Trim('"');
+                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                 throw new InvalidOperationException(errorMsg);
             }
             catch (HttpRequestException ex)
@@ -82,8 +80,7 @@ namespace HabitManager.Shared.Services
                 if (response.IsSuccessStatusCode)
                     return await response.Content.ReadFromJsonAsync<HabitDto>();
 
-                var errorMsg = await response.Content.ReadAsStringAsync();
-                errorMsg = errorMsg.Trim('"');
+                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                 throw new InvalidOperationException(errorMsg);
             }
             catch (HttpRequestException ex)
@@ -116,8 +113,7 @@ namespace HabitManager.Shared.Services
                     return history;
                 }
 
-                var errorMsg = await response.Content.ReadAsStringAsync();  // ja nesaņēmām
-                errorMsg = errorMsg.Trim('"');
+                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);  // ja nesaņēmām
                 throw new InvalidOperationException(errorMsg);
             }
             catch (HttpRequestException ex)
@@ -150,8 +146,7 @@ namespace HabitManager.Shared.Services
                     return habits;
                 }
 
-                var errorMsg = await response.Content.ReadAsStringAsync();
-                errorMsg = errorMsg.Trim('"');
+                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                 throw new InvalidOperationException(errorMsg);
             }
             catch (HttpRequestException ex)
@@ -179,8 +174,7 @@ namespace HabitManager.Shared.Services
                 if (response.IsSuccessStatusCode)
                     return true;
 
-                var errorMsg = await response.Content.ReadAsStringAsync();
-                errorMsg = errorMsg.Trim('"');
+                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                 throw new InvalidOperationException(errorMsg);
             }
             catch (HttpRequestException ex)
@@ -208,8 +202,7 @@ namespace HabitManager.Shared.Services
                 if (response.IsSuccessStatusCode)
                     return true;
 
-                var errorMsg = await response.Content.ReadAsStringAsync();
-                errorMsg = errorMsg.Trim('"');
+                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                 throw new InvalidOperationException(errorMsg);
             }
             catch (HttpRequestException ex)
@@ -237,8 +230,7 @@ namespace HabitManager.Shared.Services
                 if (response.IsSuccessStatusCode)
                     return true;
 
-                var errorMsg = await response.Content.ReadAsStringAsync();
-                errorMsg = errorMsg.Trim('"');
+                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                 throw new InvalidOperationException(errorMsg);
             }
             catch (HttpRequestException ex)

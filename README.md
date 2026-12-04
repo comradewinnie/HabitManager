@@ -48,6 +48,7 @@
 34) Saģenerēt tīmekļa vietnes CSHTML lapas pēc manu MAUI skatu piemēra.
 35) Uzzināt, kā veidot vietnes URL ar mazajiem burtiem.
 36) Izplānot, kā ievest sinhronizāciju manā arhitektūrā, un saģenerēt atbilstošo kodu.
+37) Uzzināt, kā apstrādāt atgrieztās kā JSON kļūdas no servera, un saģenerēt atbilstošo kodu.
 
 - **kursa GitHub repozitorijs "UzdevumuParvaldnieks" šādām vajadzībām:**
 
@@ -64,5 +65,4 @@
 **TO DO:**
 
 1) Nerādīt vairākus DisplayAlert vienlaikus ar vienu un to pašu kļūdu.
-2) Atgriezt no servera kā kļūdu nevis pliku simbolu virkni, bet JSON objektu, līdz ar to noņemt .Trim('"').
-3) Izveidot vietnes un programmas dizainu vienā stilā (pogu krāsas, ielādes indikatori).
+2) Izveidot vietnes un programmas dizainu vienā stilā (pogu krāsas, ielādes indikatori).
