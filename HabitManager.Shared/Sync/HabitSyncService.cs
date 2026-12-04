@@ -6,7 +6,7 @@ namespace HabitManager.Shared.Sync;
 
 public sealed class HabitSyncService(IHabitProvider hp, IUserService us, ILocalHabitRepository store)  // saģenerēja MI
 {
-    private readonly Dictionary<Guid, Guid> _resolvedHabitIds = [];  // saistām pagaidu Id ar reālu pēc izveides serverī
+    private readonly Dictionary<Guid, Guid> _resolvedHabitIds = [];  // saistām lokālu ID ar reālu pēc izveides serverī
 
     public async Task<bool> TrySyncAsync()
     {
@@ -51,8 +51,7 @@ public sealed class HabitSyncService(IHabitProvider hp, IUserService us, ILocalH
             }
             catch (InvalidOperationException ex)
             {
-                allSucceeded = false;
-                await store.MarkOperationFailedAsync(op.OperationId, ex.Message);  // ja neizdevās izpildīt operāciju, atstājam to rindā
+                allSucceeded = false;  // ja neizdevās izpildīt operāciju, atstājam to rindā
 
                 if (op.OperationType == SyncOperationType.CreateHabit && op.LocalHabitId.HasValue)
                     blockedLocalHabitIds.Add(op.LocalHabitId.Value);
@@ -82,7 +81,7 @@ public sealed class HabitSyncService(IHabitProvider hp, IUserService us, ILocalH
                     var dto = DeserializeRequired<CreateHabitDto>(op.PayloadJson, op.OperationType);
                     await hp.CreateHabitAsync(dto);
                     if (op.LocalHabitId.HasValue)
-                        await store.MarkHabitPendingServerIdAsync(op.LocalHabitId.Value);  // atzīmējam operāciju, lai atrastu šim ieradumam reālu Id
+                        await store.MarkHabitPendingServerIdAsync(op.LocalHabitId.Value);  // atzīmējam operāciju, lai atrastu šim ieradumam reālu ID
                     break;
                 }
 
@@ -98,7 +97,7 @@ public sealed class HabitSyncService(IHabitProvider hp, IUserService us, ILocalH
                 {
                     var dto = DeserializeRequired<MarkHabitAsCompleteDto>(op.PayloadJson, op.OperationType);
                     if (dto.HabitId == Guid.Empty || dto.HabitId == op.LocalHabitId)
-                        dto.HabitId = = await ResolveServerHabitIdAsync(op);
+                        dto.HabitId = await ResolveServerHabitIdAsync(op);
                     await hp.MarkAsCompleteAsync(dto);
                     break;
                 }
@@ -121,12 +120,12 @@ public sealed class HabitSyncService(IHabitProvider hp, IUserService us, ILocalH
 
     private async Task<Guid> ResolveServerHabitIdAsync(SyncQueueItem op)
     {
-        if (op.HabitId.HasValue && op.HabitId.Value != Guid.Empty)  // ja reāls Id ir zināms
+        if (op.HabitId.HasValue && op.HabitId.Value != Guid.Empty)  // ja reāls ID ir zināms
             return op.HabitId.Value;
 
         if (op.LocalHabitId.HasValue)
         {
-            if (_resolvedHabitIds.TryGetValue(op.LocalHabitId.Value, out Guid mappedId))  // ja jau atradām šim ieradumam reālu Id
+            if (_resolvedHabitIds.TryGetValue(op.LocalHabitId.Value, out Guid mappedId))  // ja jau atradām šim ieradumam reālu ID
                 return mappedId;
 
             Guid? resolvedFromStore = await store.TryResolveServerHabitIdAsync(op.LocalHabitId.Value);  // ja iepriekš neatradām

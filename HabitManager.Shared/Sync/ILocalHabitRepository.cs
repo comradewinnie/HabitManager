@@ -13,7 +13,7 @@ public interface ILocalHabitRepository  // saģenerēja MI
     Task RemoveByLocalOrServerIdAsync(Guid id);
     Task AttachCompletionRecordAsync(Guid habitId, CompletionRecordDto record);
 
-    // Pagaidu Id saistīšanai ar reālu lokālajā ieradumā:
+    // Lokāla ID saistīšanai ar reālu lokālajā ieradumā:
     Task MarkHabitPendingServerIdAsync(Guid localHabitId);
     Task<Guid?> TryResolveServerHabitIdAsync(Guid localHabitId);
 
@@ -21,7 +21,6 @@ public interface ILocalHabitRepository  // saģenerēja MI
     Task<List<SyncQueueItem>> GetPendingOperationsAsync();
     Task EnqueueAsync(SyncQueueItem item);
     Task RemoveOperationAsync(Guid operationId);
-    Task MarkOperationFailedAsync(Guid operationId, string error);
 
     // Datu sinhronizācijai:
     Task ApplyRemoteHabitsAsync(IEnumerable<HabitDto> remoteHabits);
