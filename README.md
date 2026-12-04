@@ -49,6 +49,8 @@
 35) Uzzināt, kā veidot vietnes URL ar mazajiem burtiem.
 36) Izplānot, kā ievest sinhronizāciju manā arhitektūrā, un saģenerēt atbilstošo kodu.
 37) Uzzināt, kā apstrādāt atgrieztās kā JSON kļūdas no servera, un saģenerēt atbilstošo kodu.
+38) Izplānot, kā ievest autorizāciju manā arhitektūrā, un saģenerēt atbilstošo kodu.
+39) Uzzināt, ka pieteicoties nevajag hešot paroli pirms sūtīšanas.
 
 - **kursa GitHub repozitorijs "UzdevumuParvaldnieks" šādām vajadzībām:**
 

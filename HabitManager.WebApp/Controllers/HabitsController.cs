@@ -106,7 +106,6 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
             var periodicity = PeriodicityHelper.ToEnums(model.Periodicity);
 
             var dto = new CreateHabitDto(
-                UserId: await _us.GetCurrentUserIdAsync(),
                 Title: model.Title,
                 Periodicity: periodicity,
                 Description: model.Description

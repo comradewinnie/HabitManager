@@ -49,11 +49,14 @@ namespace HabitManager.Shared.Mappings
             );
         }
 
-        public static Habit ToDomain(this CreateHabitDto dto)
+        public static Habit ToDomain(this CreateHabitDto dto, string userId)
         {
+            if (string.IsNullOrWhiteSpace(userId))
+                throw new ArgumentException("User ID cannot be empty.");
+
             return new Habit
             (
-                userId: dto.UserId,
+                userId: userId,
                 title: dto.Title,
                 description: dto.Description,
                 status: Status.Active,

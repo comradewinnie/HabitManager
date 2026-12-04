@@ -57,7 +57,6 @@ namespace HabitManager.Maui.ViewModels
                 if (Hb is null)
                 {
                     var dto = new CreateHabitDto(
-                        UserId: await _us.GetCurrentUserIdAsync(),
                         Title: Title,
                         Periodicity: periodicity,
                         Description: Description
