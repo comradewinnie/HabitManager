@@ -4,7 +4,7 @@ namespace HabitManager.Shared.Services
 {
     public interface IHabitProvider   // adaptēts pēc "UzdevumuParvaldnieks" piemēra
     {
-        Task<IEnumerable<HabitDto>> GetUserHabitsAsync(string userId);
+        Task<IEnumerable<HabitDto>> GetUserHabitsAsync();
         Task<HabitDto> GetHabitAsync(Guid id);
         Task<IReadOnlyList<CompletionRecordDto>> GetHabitCompletionHistoryAsync(Guid id);
         Task CreateHabitAsync(CreateHabitDto dto);

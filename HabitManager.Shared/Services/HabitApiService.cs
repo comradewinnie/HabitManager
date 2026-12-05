@@ -132,11 +132,11 @@ namespace HabitManager.Shared.Services
             }
         }
 
-        public async Task<IEnumerable<HabitDto>> GetUserHabitsAsync(string userId)
+        public async Task<IEnumerable<HabitDto>> GetUserHabitsAsync()
         {
             try
             {
-                var response = await _http.GetAsync($"api/users/{userId}/habits");
+                var response = await _http.GetAsync($"api/habits");
 
                 if (response.IsSuccessStatusCode)
                 {

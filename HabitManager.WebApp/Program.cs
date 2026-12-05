@@ -1,13 +1,33 @@
 using HabitManager.Shared;
 using HabitManager.Shared.Http;
 using HabitManager.Shared.Services;
+using HabitManager.WebApp.Filters;
 using HabitManager.WebApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add<RedirectOnUnauthorizedApiFilter>();  // izlaižam caur filtru katru izmesto izņēmumu
+});
 
-builder.Services.AddTransient<BearerTokenHandler>();
+builder.Services.AddTransient<BearerTokenHandler>(sp =>  // MI pateica, kā pierakstīties notikumam
+{
+    var authService = sp.GetRequiredService<IAuthService>();  // lai piekļutu tokenam
+    var httpContextAccessor = sp.GetRequiredService<IHttpContextAccessor>();  // lai izmainītu pašreizējo pieprasījumu
+
+    var handler = new BearerTokenHandler(authService);
+    handler.OnUnauthorizedAsync += () =>
+    {
+        var context = httpContextAccessor.HttpContext;
+        if (context is not null)
+            context.Items["UnauthorizedApiCall"] = true;
+
+        return Task.CompletedTask;
+    };
+
+    return handler;
+});
 
 // Piekļuve pašreizējam pieprasījumam un sesijas izveide:
 builder.Services.AddHttpContextAccessor();

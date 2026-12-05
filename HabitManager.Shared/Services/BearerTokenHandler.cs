@@ -1,10 +1,12 @@
-﻿using System.Net.Http.Headers;
+﻿using System.Net;
+using System.Net.Http.Headers;
 
 namespace HabitManager.Shared.Http;
 
 public sealed class BearerTokenHandler : DelegatingHandler  // saģenerēja MI, lai automātiski pievienotu tokenu pie katra pieprasījuma serverim
 {
     private readonly IAuthService _authService;
+    public event Func<Task>? OnUnauthorizedAsync;
 
     public BearerTokenHandler(IAuthService authService)
     {
@@ -20,6 +22,16 @@ public sealed class BearerTokenHandler : DelegatingHandler  // saģenerēja MI, 
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         }
 
-        return await base.SendAsync(request, cancellationToken);
+        var response = await base.SendAsync(request, cancellationToken);
+
+        if (response.StatusCode == HttpStatusCode.Unauthorized)
+        {
+            await _authService.LogoutAsync();  // notīrām tokenu
+
+            if (OnUnauthorizedAsync is not null)
+                await OnUnauthorizedAsync.Invoke();  // informējam UI, lai pāradresētu lietotāju uz pieteikšanās lapu
+        }
+
+        return response;
     }
 }

@@ -58,6 +58,15 @@ namespace HabitManager.Maui
                     InnerHandler = socketsHandler  // MI pateica, kā apvienot SocketsHttpHandler un BearerTokenHandler vienā HttpClient singletonā
                 };
 
+                bearerHandler.OnUnauthorizedAsync += async () =>  // MI pateica, kā pierakstīties notikumam
+                {
+                    await MainThread.InvokeOnMainThreadAsync(async () =>
+                    {
+                        if (Shell.Current is not null)
+                            await Shell.Current.GoToAsync("//login");
+                    });
+                };
+
                 var httpClient = new HttpClient(bearerHandler)
                 {
                     BaseAddress = new Uri("http://192.168.0.149:5146/"),
