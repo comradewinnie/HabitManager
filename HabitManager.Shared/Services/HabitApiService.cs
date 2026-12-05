@@ -15,17 +15,17 @@ namespace HabitManager.Shared.Services
             _http = http;
         }
 
-        public async Task<bool> CreateHabitAsync(CreateHabitDto dto)
+        public async Task CreateHabitAsync(CreateHabitDto dto)
         {
             try
             {
                 var response = await _http.PostAsJsonAsync("api/habits", dto);
 
-                if (response.IsSuccessStatusCode)  // ja bija izveidots
-                    return true;
-
-                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);  // ja nebija izveidots
-                throw new InvalidOperationException(errorMsg);
+                if (!response.IsSuccessStatusCode)  // ja nebija izveidots
+                {
+                    var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
+                    throw new InvalidOperationException(errorMsg);
+                }
             }
             catch (HttpRequestException ex)  // ja problēmas ar tīklu
             {
@@ -43,17 +43,17 @@ namespace HabitManager.Shared.Services
             }
         }
 
-        public async Task<bool> DeleteHabitAsync(Guid id)
+        public async Task DeleteHabitAsync(Guid id)
         {
             try
             {
                 var response = await _http.DeleteAsync($"api/habits/{id}");
 
-                if (response.IsSuccessStatusCode)
-                    return true;
-
-                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
-                throw new InvalidOperationException(errorMsg);
+                if (!response.IsSuccessStatusCode)
+                {
+                    var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
+                    throw new InvalidOperationException(errorMsg);
+                }
             }
             catch (HttpRequestException ex)
             {
@@ -165,17 +165,17 @@ namespace HabitManager.Shared.Services
             }
         }
 
-        public async Task<bool> MarkAsCompleteAsync(MarkHabitAsCompleteDto dto)
+        public async Task MarkAsCompleteAsync(MarkHabitAsCompleteDto dto)
         {
             try
             {
                 var response = await _http.PostAsJsonAsync($"api/habits/{dto.HabitId}/complete", dto);
 
-                if (response.IsSuccessStatusCode)
-                    return true;
-
-                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
-                throw new InvalidOperationException(errorMsg);
+                if (!response.IsSuccessStatusCode)
+                {
+                    var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
+                    throw new InvalidOperationException(errorMsg);
+                }
             }
             catch (HttpRequestException ex)
             {
@@ -193,17 +193,17 @@ namespace HabitManager.Shared.Services
             }
         }
 
-        public async Task<bool> ToggleHabitStatusAsync(Guid id)
+        public async Task ToggleHabitStatusAsync(Guid id)
         {
             try
             {
                 var response = await _http.PutAsync($"api/habits/{id}/toggle-status", null);  // null, tāpēc ka nepadodam nekādus objektus
 
-                if (response.IsSuccessStatusCode)
-                    return true;
-
-                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
-                throw new InvalidOperationException(errorMsg);
+                if (!response.IsSuccessStatusCode)
+                {
+                    var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
+                    throw new InvalidOperationException(errorMsg);
+                }
             }
             catch (HttpRequestException ex)
             {
@@ -221,17 +221,17 @@ namespace HabitManager.Shared.Services
             }
         }
 
-        public async Task<bool> UpdateHabitAsync(Guid id, UpdateHabitDto dto)
+        public async Task UpdateHabitAsync(Guid id, UpdateHabitDto dto)
         {
             try
             {
                 var response = await _http.PutAsJsonAsync($"api/habits/{id}", dto);
 
-                if (response.IsSuccessStatusCode)
-                    return true;
-
-                var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
-                throw new InvalidOperationException(errorMsg);
+                if (!response.IsSuccessStatusCode)
+                {
+                    var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
+                    throw new InvalidOperationException(errorMsg);
+                }
             }
             catch (HttpRequestException ex)
             {

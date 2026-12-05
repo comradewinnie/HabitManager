@@ -1,15 +1,17 @@
+using HabitManager.Shared.Http;
 using HabitManager.Shared.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddSingleton<IUserService, TestUserService>();
+builder.Services.AddTransient<BearerTokenHandler>();
+
 builder.Services.AddHttpClient<IHabitProvider, HabitApiService>(client =>
 {
     client.BaseAddress = new Uri("http://localhost:5146/");
     client.Timeout = TimeSpan.FromSeconds(5);
-});
+}).AddHttpMessageHandler<BearerTokenHandler>();
 
 builder.Services.AddRouting(options =>
 {

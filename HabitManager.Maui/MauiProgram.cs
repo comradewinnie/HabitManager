@@ -1,6 +1,8 @@
-﻿using HabitManager.Shared.Services;
-using HabitManager.Maui.ViewModels;
+﻿using HabitManager.Maui.ViewModels;
 using HabitManager.Maui.Views;
+using HabitManager.Shared;
+using HabitManager.Shared.Http;
+using HabitManager.Shared.Services;
 using Microsoft.Extensions.Logging;
 using System.Net.Security;
 
@@ -19,22 +21,32 @@ namespace HabitManager.Maui
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            var handler = new SocketsHttpHandler  // MI ieteica izmantot šo, lai labāk strādātu uz Android
+            // MI pateica, kā apvienot SocketsHttpHandler un BearerTokenHandler vienā HttpClient singletonā:
+            builder.Services.AddSingleton(sp =>
             {
-                SslOptions = new SslClientAuthenticationOptions
-                {
-                    RemoteCertificateValidationCallback = (sender, certificate, chain, errors) => true  // izslēdzam sertifikatu pārbaudi
-                },
-                ConnectTimeout = TimeSpan.FromSeconds(5)  // vajadzīgs, jo SocketsHttpHandler pēc noklusējuma nav taimauta
-            };
+                var authService = sp.GetRequiredService<IAuthService>();
 
-            builder.Services.AddSingleton<IUserService, TestUserService>();
-            builder.Services.AddSingleton<IHabitProvider, HabitApiService>();
-            builder.Services.AddSingleton(new HttpClient(handler)
-            {
-                BaseAddress = new Uri("http://192.168.0.149:5146/"),
-                Timeout = TimeSpan.FromSeconds(5)
+                var socketsHandler = new SocketsHttpHandler  // MI ieteica izmantot šo, lai labāk strādātu uz Android
+                {
+                    SslOptions = new SslClientAuthenticationOptions
+                    {
+                        RemoteCertificateValidationCallback = (sender, certificate, chain, errors) => true  // izslēdzam sertifikatu pārbaudi
+                    },
+                    ConnectTimeout = TimeSpan.FromSeconds(5)  // vajadzīgs, jo SocketsHttpHandler pēc noklusējuma nav taimauta
+                };
+
+                var bearerHandler = new BearerTokenHandler(authService)
+                {
+                    InnerHandler = socketsHandler
+                };
+
+                return new HttpClient(bearerHandler)
+                {
+                    BaseAddress = new Uri("http://192.168.0.149:5146/"),
+                    Timeout = TimeSpan.FromSeconds(5)
+                };
             });
+            builder.Services.AddSingleton<IHabitProvider, HabitApiService>();
 
             builder.Services.AddTransient<UncompletedHabitListViewModel>();
             builder.Services.AddTransient<CompletedHabitListViewModel>();
