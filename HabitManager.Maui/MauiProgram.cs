@@ -1,4 +1,5 @@
-﻿using HabitManager.Maui.ViewModels;
+﻿using HabitManager.Maui.Services;
+using HabitManager.Maui.ViewModels;
 using HabitManager.Maui.Views;
 using HabitManager.Shared;
 using HabitManager.Shared.Http;
@@ -21,30 +22,49 @@ namespace HabitManager.Maui
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            // MI pateica, kā apvienot SocketsHttpHandler un BearerTokenHandler vienā HttpClient singletonā:
+            // HttpClient bez BearerTokenHandler pieprasījumiem neaizsargātiem endpointiem:
+            var socketsHandler = new SocketsHttpHandler  // MI ieteica izmantot šo, lai labāk strādātu uz Android
+            {
+                SslOptions = new SslClientAuthenticationOptions
+                {
+                    RemoteCertificateValidationCallback = (sender, certificate, chain, errors) => true  // izslēdzam sertifikatu pārbaudi
+                },
+                ConnectTimeout = TimeSpan.FromSeconds(5)  // vajadzīgs, jo SocketsHttpHandler pēc noklusējuma nav taimauta
+            };
+
+            var httpClient = new HttpClient(socketsHandler)
+            {
+                BaseAddress = new Uri("http://192.168.0.149:5146/"),
+                Timeout = TimeSpan.FromSeconds(5)
+            };
+
+            builder.Services.AddSingleton<IAuthService>(new MauiAuthService(httpClient));
+            // HttpClient ar BearerTokenHandler pieprasījumiem aizsargātiem endpointiem:
             builder.Services.AddSingleton(sp =>
             {
                 var authService = sp.GetRequiredService<IAuthService>();
 
-                var socketsHandler = new SocketsHttpHandler  // MI ieteica izmantot šo, lai labāk strādātu uz Android
+                var socketsHandler = new SocketsHttpHandler
                 {
                     SslOptions = new SslClientAuthenticationOptions
                     {
-                        RemoteCertificateValidationCallback = (sender, certificate, chain, errors) => true  // izslēdzam sertifikatu pārbaudi
+                        RemoteCertificateValidationCallback = (sender, certificate, chain, errors) => true
                     },
-                    ConnectTimeout = TimeSpan.FromSeconds(5)  // vajadzīgs, jo SocketsHttpHandler pēc noklusējuma nav taimauta
+                    ConnectTimeout = TimeSpan.FromSeconds(5)
                 };
 
                 var bearerHandler = new BearerTokenHandler(authService)
                 {
-                    InnerHandler = socketsHandler
+                    InnerHandler = socketsHandler  // MI pateica, kā apvienot SocketsHttpHandler un BearerTokenHandler vienā HttpClient singletonā
                 };
 
-                return new HttpClient(bearerHandler)
+                var httpClient = new HttpClient(bearerHandler)
                 {
                     BaseAddress = new Uri("http://192.168.0.149:5146/"),
                     Timeout = TimeSpan.FromSeconds(5)
                 };
+
+                return httpClient;
             });
             builder.Services.AddSingleton<IHabitProvider, HabitApiService>();
 
