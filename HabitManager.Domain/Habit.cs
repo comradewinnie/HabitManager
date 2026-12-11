@@ -107,7 +107,7 @@ namespace HabitManager.Domain
             }
             init
             {
-                if (value > DateTime.Now)
+                if (value > DateTime.Now.AddSeconds(5))
                     throw new ArgumentException("Creation date cannot be in the future.");
 
                 _createdAt = value;
@@ -121,7 +121,7 @@ namespace HabitManager.Domain
             }
             set
             {
-                if (value > DateTime.Now)
+                if (value > DateTime.Now.AddSeconds(5))
                     throw new ArgumentException("Update date cannot be in the future.");
                 _updatedAt = value;
             }

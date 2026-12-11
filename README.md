@@ -68,3 +68,4 @@
 
 1) Nerādīt vairākus DisplayAlert vienlaikus ar vienu un to pašu kļūdu.
 2) Izveidot vietnes un programmas dizainu vienā stilā (pogu krāsas, ielādes indikatori).
+3) Loģikā izmantot UTC laiku, bet attēlošanā lokālo.
