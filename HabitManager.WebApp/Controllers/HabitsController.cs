@@ -9,12 +9,10 @@ using Microsoft.AspNetCore.Mvc;
 public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldnieks" piemēra
 {
     private IHabitProvider _hp;
-    private IUserService _us;
 
     public HabitsController(IHabitProvider hp, IUserService us)
     {
         _hp = hp;
-        _us = us;
     }
 
     // GET: /Habits
@@ -22,8 +20,7 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
     {
         try
         {
-            var userId = await _us.GetCurrentUserIdAsync();
-            var allHabits = await _hp.GetUserHabitsAsync(userId);
+            var allHabits = await _hp.GetUserHabitsAsync();
 
             var uncompletedHabits = allHabits.Select(hb => hb.ToDomain()).Where(h => h.Status != Status.Archived && !h.WasCompletedToday()).ToList();
             return View(uncompletedHabits);
@@ -40,8 +37,7 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
     {
         try
         {
-            var userId = await _us.GetCurrentUserIdAsync();
-            var allHabits = await _hp.GetUserHabitsAsync(userId);
+            var allHabits = await _hp.GetUserHabitsAsync();
 
             var archivedHabits = allHabits.Where(hb => hb.Status == Status.Archived).Select(hb => hb.ToDomain()).ToList();
             return View(archivedHabits);
@@ -58,8 +54,7 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
     {
         try
         {
-            var userId = await _us.GetCurrentUserIdAsync();
-            var allHabits = await _hp.GetUserHabitsAsync(userId);
+            var allHabits = await _hp.GetUserHabitsAsync();
 
             var completedHabits = allHabits.Select(hb => hb.ToDomain()).Where(hb => hb.Status != Status.Archived && hb.WasCompletedToday()).ToList();
             return View(completedHabits);

@@ -17,6 +17,12 @@
             var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
         }
 
+        @* MI ieteica, kā var pārbaudīt autentifikāciju skatā *@
+        @inject IAuthService AuthService
+        @{
+            var isAuthenticated = await AuthService.IsAuthenticatedAsync();
+        }
+
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid gap-3 justify-content-between">
                 <h1 class="navbar-brand m-0 p-2">HabitManager</h1>
@@ -26,15 +32,29 @@
                 </button>
                 <div class="navbar-collapse collapse flex-grow-0">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Habits" && currentAction == "Index" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Habits" asp-action="Index">Uncompleted</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Habits" && currentAction == "Completed" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Habits" asp-action="Completed">Completed Today</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Habits" && currentAction == "Archived" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Habits" asp-action="Archived">Archived</a>
-                        </li>
+                        @if (isAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Habits" && currentAction == "Index" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Habits" asp-action="Index">Uncompleted</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Habits" && currentAction == "Completed" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Habits" asp-action="Completed">Completed Today</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Habits" && currentAction == "Archived" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Habits" asp-action="Archived">Archived</a>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    <button class="nav-link btn btn-link text-dark border-0" type="submit">Log Out</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Account" && currentAction == "Login" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Account" asp-action="Login">Log In</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>

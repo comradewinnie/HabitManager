@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Log In";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<form asp-action="Login" asp-controller="Account" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+    <div style="margin-bottom: 10px;">
+        <label>Username</label><br />
+        <input type="text" name="username" />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Password</label><br />
+        <input type="password" name="password" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Log In</button>
+</form>
