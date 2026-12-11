@@ -5,6 +5,12 @@
              x:Name="UncompletedPage"
              Title="Habits"
              xmlns:converters="clr-namespace:HabitManager.Maui.Converters">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Log out"
+             IconImageSource="exit.png"
+             Command="{Binding Source={x:Reference ArchivedPage}, Path=BindingContext.Logout}"
+             CommandParameter="{Binding .}" />
+    </ContentPage.ToolbarItems>
     <ContentPage.Resources>
         <converters:PeriodicityConverter x:Key="PeriodicityConverter" />
         <converters:IsNotNullOrEmptyConverter x:Key="IsNotNullOrEmptyConverter" />

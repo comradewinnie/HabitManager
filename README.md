@@ -51,6 +51,7 @@
 37) Uzzināt, kā apstrādāt atgrieztās kā JSON kļūdas no servera, un saģenerēt atbilstošo kodu.
 38) Izplānot, kā ievest autorizāciju manā arhitektūrā, un saģenerēt atbilstošo kodu.
 39) Uzzināt, ka pieteicoties nevajag hešot paroli pirms sūtīšanas.
+40) Uzzināt, kā pievienot MAUI augšējā navigācijas joslā papildus elementus.
 
 - **kursa GitHub repozitorijs "UzdevumuParvaldnieks" šādām vajadzībām:**
 

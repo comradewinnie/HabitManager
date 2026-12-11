@@ -11,7 +11,6 @@ namespace HabitManager.Maui.ViewModels
     public partial class HabitFormViewModel : ObservableObject  // adaptēts pēc "UzdevumuParvaldnieks" piemēra
     {
         private IHabitProvider _hp;
-        private IUserService _us;
 
         [ObservableProperty]
         private List<PeriodicityHelper.SelectionItem> _periodicity = PeriodicityHelper.ToSelectionItems();
@@ -25,10 +24,9 @@ namespace HabitManager.Maui.ViewModels
         [ObservableProperty]
         private string _description = string.Empty;
 
-        public HabitFormViewModel(IHabitProvider hp, IUserService us)
+        public HabitFormViewModel(IHabitProvider hp)
         {
             _hp = hp;
-            _us = us;
         }
 
         partial void OnHbChanged(Habit hb)

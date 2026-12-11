@@ -1,16 +1,17 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using HabitManager.Domain;
-using HabitManager.Shared.Services;
 using HabitManager.Maui.Views;
 using HabitManager.Models;
+using HabitManager.Shared;
 using HabitManager.Shared.Mappings;
+using HabitManager.Shared.Services;
 using System.Collections.ObjectModel;
 
 namespace HabitManager.Maui.ViewModels
 {
     public partial class UncompletedHabitListViewModel : HabitListViewModel
     {
-        public UncompletedHabitListViewModel(IHabitProvider hp, IUserService us) : base(hp, us)
+        public UncompletedHabitListViewModel(IHabitProvider habitProvider, IAuthService authService) : base(habitProvider, authService)
         {
         }
 
@@ -25,8 +26,7 @@ namespace HabitManager.Maui.ViewModels
         {
             try
             {
-                var userId = await _us.GetCurrentUserIdAsync();
-                var allHabits = await _hp.GetUserHabitsAsync(userId);
+                var allHabits = await _habitProvider.GetUserHabitsAsync();
 
                 var uncompletedHabits = allHabits.Select(hb => hb.ToDomain()).Where(h => h.Status != Status.Archived && !h.WasCompletedToday()).ToList();
                 Habits = new ObservableCollection<Habit>(uncompletedHabits);
@@ -76,7 +76,7 @@ namespace HabitManager.Maui.ViewModels
                         HabitId: hb.Id,
                         CompletedAt: selectedDateTime
                     );
-                    await _hp.MarkAsCompleteAsync(dto);
+                    await _habitProvider.MarkAsCompleteAsync(dto);
 
                     hb.MarkAsComplete(selectedDateTime);
                     

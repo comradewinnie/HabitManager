@@ -63,7 +63,7 @@ namespace HabitManager.Maui
                     await MainThread.InvokeOnMainThreadAsync(async () =>
                     {
                         if (Shell.Current is not null)
-                            await Shell.Current.GoToAsync("//login");
+                            await Shell.Current.GoToAsync(nameof(LoginPage));
                     });
                 };
 

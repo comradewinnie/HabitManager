@@ -4,21 +4,22 @@ using HabitManager.Domain;
 using HabitManager.Shared.Services;
 using HabitManager.Maui.Views;
 using System.Collections.ObjectModel;
+using HabitManager.Shared;
 
 namespace HabitManager.Maui.ViewModels
 {
     public abstract partial class HabitListViewModel : ObservableObject   // adaptēts pēc "UzdevumuParvaldnieks" piemēra
     {
-        protected IHabitProvider _hp;
-        protected IUserService _us;
+        protected IHabitProvider _habitProvider;
+        protected IAuthService _authService;
 
         [ObservableProperty]
         protected ObservableCollection<Habit> _habits = new();
 
-        public HabitListViewModel(IHabitProvider hp, IUserService us)
+        public HabitListViewModel(IHabitProvider habitProvider, IAuthService authService)
         {
-            _hp = hp;
-            _us = us;
+            _habitProvider = habitProvider;
+            _authService = authService;
             LoadHabitsAsync();  // lai rādītu sarakstu, kad pirmo reizi atvēram lapu
         }
 
@@ -34,6 +35,13 @@ namespace HabitManager.Maui.ViewModels
             {
                 { "HabitToShow", hb }
             });
+        }
+
+        [RelayCommand]
+        private async Task LogoutAsync()
+        {
+            await _authService.LogoutAsync();
+            await Shell.Current.GoToAsync(nameof(LoginPage));
         }
     }
 }

@@ -1,14 +1,15 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using HabitManager.Domain;
-using HabitManager.Shared.Services;
+using HabitManager.Shared;
 using HabitManager.Shared.Mappings;
+using HabitManager.Shared.Services;
 using System.Collections.ObjectModel;
 
 namespace HabitManager.Maui.ViewModels
 {
     public partial class ArchivedHabitListViewModel : HabitListViewModel
     {
-        public ArchivedHabitListViewModel(IHabitProvider hp, IUserService us) : base(hp, us)
+        public ArchivedHabitListViewModel(IHabitProvider habitProvider, IAuthService authService) : base(habitProvider, authService)
         {
         }
 
@@ -17,8 +18,7 @@ namespace HabitManager.Maui.ViewModels
         {
             try
             {
-                var userId = await _us.GetCurrentUserIdAsync();
-                var allHabits = await _hp.GetUserHabitsAsync(userId);
+                var allHabits = await _habitProvider.GetUserHabitsAsync();
 
                 var archivedHabits = allHabits.Where(hb => hb.Status == Status.Archived).Select(hb => hb.ToDomain()).ToList();  // MI ieteica pārveidot .ToList()
                 Habits = new ObservableCollection<Habit>(archivedHabits);
@@ -38,7 +38,7 @@ namespace HabitManager.Maui.ViewModels
 
             try
             {
-                await _hp.ToggleHabitStatusAsync(hb.Id);
+                await _habitProvider.ToggleHabitStatusAsync(hb.Id);
 
                 hb.ToggleHabitStatus();
                 Habits.Remove(hb);

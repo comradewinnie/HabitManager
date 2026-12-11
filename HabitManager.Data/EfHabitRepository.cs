@@ -41,7 +41,6 @@ namespace HabitManager.Data
         {
             await _context.Habits.AddAsync(hb);
             await _context.SaveChangesAsync();
-            return true;
         }
 
         public async Task UpdateHabitDetailsAsync(Guid id, string title, string description, List<DayOfWeek> periodicity)

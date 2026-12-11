@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HabitManager.Maui.Views.LoginPage"
+             x:Name="PageForLogin"
+             Title="Log In">
+    <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+        <Label Text="HabitManager" FontSize="28" HorizontalOptions="Center" />
+
+        <Entry Placeholder="Username" Text="{Binding Username}" />
+        <Entry Placeholder="Password" Text="{Binding Password}" IsPassword="True" />
+
+        <Button Text="Log In" Command="{Binding Source={x:Reference PageForLogin}, Path=BindingContext.Login}" CommandParameter="{Binding .}" />
+    </VerticalStackLayout>
+</ContentPage>
