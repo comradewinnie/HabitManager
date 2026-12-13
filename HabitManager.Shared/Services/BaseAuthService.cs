@@ -13,6 +13,30 @@ public abstract class BaseAuthService : IAuthService  // saģenerēja MI
         _httpClient = httpClient;
     }
 
+    public async Task RegisterAsync(string username, string password)
+    {
+        var request = new RegisterDto(
+            Username: username,
+            Password: password
+        );
+
+        var response = await _httpClient.PostAsJsonAsync("api/auth/register", request);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
+            throw new InvalidOperationException(errorMsg);
+        }
+
+        var raw = await response.Content.ReadAsStringAsync();  // ņemam tokenu no veiksmīgas servera atbildes
+        var token = raw.Trim('"');
+
+        if (string.IsNullOrWhiteSpace(token))
+            throw new InvalidOperationException("Empty token received from server.");
+
+        await SaveTokenAsync(token);
+    }
+
     public async Task LoginAsync(string username, string password)
     {
         var request = new LoginDto(
@@ -28,7 +52,7 @@ public abstract class BaseAuthService : IAuthService  // saģenerēja MI
             throw new InvalidOperationException(errorMsg);
         }
 
-        var raw = await response.Content.ReadAsStringAsync();  // ņemam tokenu no veiksmīgas servera atbildes
+        var raw = await response.Content.ReadAsStringAsync();
         var token = raw.Trim('"');
 
         if (string.IsNullOrWhiteSpace(token))

@@ -82,6 +82,7 @@ namespace HabitManager.Maui
             builder.Services.AddTransient<HabitFormViewModel>();
             builder.Services.AddTransient<HabitDetailsViewModel>();
             builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<RegisterViewModel>();
 
             builder.Services.AddTransient<UncompletedHabitListPage>();
             builder.Services.AddTransient<CompletedHabitListPage>();
@@ -89,6 +90,7 @@ namespace HabitManager.Maui
             builder.Services.AddTransient<HabitFormPage>();
             builder.Services.AddTransient<HabitDetailsPage>();
             builder.Services.AddTransient<LoginPage>();
+            builder.Services.AddTransient<RegisterPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

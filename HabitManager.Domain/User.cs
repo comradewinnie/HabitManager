@@ -68,11 +68,18 @@ namespace HabitManager.Domain
 
         public User() { }
 
-        public User(string id, string username, DateTime? registeredAt = null)
+        public User(string username, DateTime registeredAt)
+        {
+            Id = Guid.NewGuid().ToString("N");  // bez -, lai atšķirtu no reālā GUID
+            Username = username;
+            RegisteredAt = registeredAt;
+        }
+
+        public User(string id, string username, DateTime registeredAt)
         {
             Id = id;
             Username = username;
-            RegisteredAt = registeredAt ?? DateTime.Now;
+            RegisteredAt = registeredAt;
         }
 
         public void AddHabit(Habit hb)

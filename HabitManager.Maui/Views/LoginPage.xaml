@@ -7,11 +7,12 @@
              Shell.NavBarIsVisible="False"
              Title="Log In">
     <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
-        <Label Text="HabitManager" FontSize="28" HorizontalOptions="Center" />
+        <Label Text="Welcome to HabitManager" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
 
         <Entry Placeholder="Username" Text="{Binding Username}" />
         <Entry Placeholder="Password" Text="{Binding Password}" IsPassword="True" />
 
         <Button Text="Log In" Command="{Binding Source={x:Reference PageForLogin}, Path=BindingContext.LoginCommand}" CommandParameter="{Binding .}" />
+        <Button Text="Don't have an account?" BackgroundColor="Transparent" TextColor="{StaticResource Primary}" Command="{Binding Source={x:Reference PageForLogin}, Path=BindingContext.GoToRegisterCommand}" CommandParameter="{Binding .}" />
     </VerticalStackLayout>
 </ContentPage>

@@ -32,11 +32,21 @@ namespace HabitManager.Data.Migrations
                 maxLength: 30,
                 nullable: false,
                 defaultValue: "");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_Username",
+                table: "Users",
+                column: "Username",
+                unique: true);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropIndex(
+                name: "IX_Users_Username",
+                table: "Users");
+
             migrationBuilder.DropColumn(
                 name: "PasswordHash",
                 table: "Users");

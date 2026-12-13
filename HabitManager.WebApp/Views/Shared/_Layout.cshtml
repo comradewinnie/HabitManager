@@ -55,6 +55,9 @@
                             <li class="nav-item">
                                 <a class="nav-link @(currentController == "Account" && currentAction == "Login" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Account" asp-action="Login">Log In</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Account" && currentAction == "Register" ? "active fw-bold text-primary" : "text-dark")" asp-controller="Account" asp-action="Register">Register</a>
+                            </li>
                         }
                     </ul>
                 </div>

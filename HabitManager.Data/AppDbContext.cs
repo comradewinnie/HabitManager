@@ -43,6 +43,10 @@ namespace HabitManager.Data
                 .Property(u => u.RegisteredAt)
                 .IsRequired();
 
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Username)
+                .IsUnique();
+
             modelBuilder.Entity<Habit>()  // Habit lauku konfigurācija
                 .Property(h => h.Id)
                 .ValueGeneratedOnAdd()

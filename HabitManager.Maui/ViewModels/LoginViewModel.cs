@@ -39,4 +39,10 @@ public partial class LoginViewModel : ObservableObject  // saģenerēja MI
             await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
         }
     }
+
+    [RelayCommand]
+    private async Task GoToRegisterAsync()
+    {
+        await Shell.Current.GoToAsync(nameof(RegisterPage));
+    }
 }

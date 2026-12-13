@@ -1,0 +1,26 @@
+﻿@model HabitManager.WebApp.Models.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<form asp-action="Register" asp-controller="Account" method="post">
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+    <div style="margin-bottom: 10px;">
+        <label asp-for="Username">Username</label><br />
+        <input asp-for="Username" type="text" />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label asp-for="Password">Password</label><br />
+        <input asp-for="Password" type="password" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+</form>
+
+<p style="margin-top: 12px;">
+    Already have an account?
+    <a asp-action="Login" asp-controller="Account" asp-route-returnUrl="@returnUrl">Log In</a>
+</p>

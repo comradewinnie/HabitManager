@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace HabitManager.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261213121756_AddAuthSchema")]
+    [Migration("20261213160222_AddAuthSchema")]
     partial class AddAuthSchema
     {
         /// <inheritdoc />
@@ -109,6 +109,9 @@ namespace HabitManager.Data.Migrations
                         .HasColumnType("nvarchar(30)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Username")
+                        .IsUnique();
 
                     b.ToTable("Users");
                 });

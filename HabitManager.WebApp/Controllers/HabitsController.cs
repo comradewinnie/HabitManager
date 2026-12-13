@@ -116,9 +116,6 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(HabitFormModel model)
     {
-        if (!ModelState.IsValid)
-            return View(model);
-
         try
         {
             var periodicity = PeriodicityHelper.ToEnums(model.Periodicity);
@@ -181,9 +178,6 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
     {
         if (id != model.Id)
             return BadRequest();
-
-        if (!ModelState.IsValid)
-            return View(model);
 
         try
         {

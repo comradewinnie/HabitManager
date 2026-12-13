@@ -11,6 +11,7 @@ namespace HabitManager.Maui
             Routing.RegisterRoute(nameof(HabitFormPage), typeof(HabitFormPage));
             Routing.RegisterRoute(nameof(HabitDetailsPage), typeof(HabitDetailsPage));
             Routing.RegisterRoute(nameof(LoginPage), typeof(LoginPage));
+            Routing.RegisterRoute(nameof(RegisterPage), typeof(RegisterPage));
         }
     }
 }

@@ -1,5 +1,6 @@
 // adaptēts pēc "UzdevumuParvaldnieks" piemēra
 
+using Azure.Core;
 using HabitManager.Data;
 using HabitManager.Domain;
 using HabitManager.Models;
@@ -19,6 +20,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<IHabitRepository, EfHabitRepository>();
+builder.Services.AddScoped<IUserRepository, EfUserRepository>();
 
 builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
@@ -95,22 +97,32 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 // ----------- Saģenerēja MI -----------
-// POST credentials
-app.MapPost("/api/auth/login", async (LoginDto dto, AppDbContext db) =>
+// POST credentials for registration
+app.MapPost("/api/auth/register", async (RegisterDto dto, IUserRepository repository) =>
 {
-    var user = await db.Users.FirstOrDefaultAsync(u => u.Username == dto.Username);  // meklējam lietotāju
-    if (user is null)
+    var existingUser = await repository.GetUserAsync(dto.Username);
+    if (existingUser is null)
         return Results.Problem(
-                detail: "This username does not exist.",
-                statusCode: StatusCodes.Status401Unauthorized);
+                detail: "This username is already taken.",
+                statusCode: StatusCodes.Status409Conflict);
 
-    var hasher = new PasswordHasher<User>();  // pārbaudam paroli
-    var result = hasher.VerifyHashedPassword(user, user.PasswordHash, dto.Password);
-    if (result == PasswordVerificationResult.Failed)
+    User user;
+    try
+    {
+        user = dto.ToDomain();
+    }
+    catch (ArgumentException ex)
+    {
         return Results.Problem(
-                detail: "Incorrect password.",
-                statusCode: StatusCodes.Status401Unauthorized);
+                detail: ex.Message,
+                statusCode: StatusCodes.Status400BadRequest);
+    }
+    var hasher = new PasswordHasher<User>();
+    user.PasswordHash = hasher.HashPassword(user, dto.Password);  // izveidojam paroli
 
+    await repository.AddUserAsync(user);
+
+    // Lai lietotājam nevajadzētu vēlreiz ielogoties:
     var claims = new[]  // ko liekam tokenā
     {
         new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
@@ -124,6 +136,38 @@ app.MapPost("/api/auth/login", async (LoginDto dto, AppDbContext db) =>
         signingCredentials: credentials);
 
     var jwt = new JwtSecurityTokenHandler().WriteToken(token);  // izsniedzam tokenu
+    return Results.Ok(jwt);
+});
+
+// POST credentials for login
+app.MapPost("/api/auth/login", async (LoginDto dto, IUserRepository repository) =>
+{
+    var user = await repository.GetUserAsync(dto.Username);  // meklējam lietotāju
+    if (user is null)
+        return Results.Problem(
+                detail: "This username does not exist.",
+                statusCode: StatusCodes.Status401Unauthorized);
+
+    var hasher = new PasswordHasher<User>();
+    var result = hasher.VerifyHashedPassword(user, user.PasswordHash, dto.Password);  // pārbaudam paroli
+    if (result == PasswordVerificationResult.Failed)
+        return Results.Problem(
+                detail: "Incorrect password.",
+                statusCode: StatusCodes.Status401Unauthorized);
+
+    var claims = new[]
+    {
+        new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+        new Claim(ClaimTypes.Name, user.Username)
+    };
+
+    var credentials = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256);
+    var token = new JwtSecurityToken(
+        claims: claims,
+        expires: DateTime.UtcNow.AddHours(12),
+        signingCredentials: credentials);
+
+    var jwt = new JwtSecurityTokenHandler().WriteToken(token);
     return Results.Ok(jwt);
 });
 
