@@ -1,5 +1,4 @@
 using HabitManager.Shared;
-using HabitManager.Shared.Http;
 using HabitManager.Shared.Services;
 using HabitManager.WebApp.Filters;
 using HabitManager.WebApp.Services;

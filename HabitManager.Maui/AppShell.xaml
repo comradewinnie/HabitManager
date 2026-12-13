@@ -7,9 +7,11 @@
     xmlns:views="clr-namespace:HabitManager.Maui.Views"
     Title="HabitManager.Maui">
 
+    <ShellContent Route="LoginPage" ContentTemplate="{DataTemplate views:LoginPage}" />
+
     <TabBar>  <!-- saģenerēja MI -->
         <Tab Title="Uncompleted" Icon="task_list.png">
-            <ShellContent ContentTemplate="{DataTemplate views:UncompletedHabitListPage}" />
+            <ShellContent Route="UncompletedHabitListPage" ContentTemplate="{DataTemplate views:UncompletedHabitListPage}" />
         </Tab>
 
         <Tab Title="Completed Today" Icon="black_check_mark.png">

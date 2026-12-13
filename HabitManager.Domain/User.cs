@@ -68,9 +68,11 @@ namespace HabitManager.Domain
 
         public User() { }
 
-        public User(string id)
+        public User(string id, string username, DateTime? registeredAt = null)
         {
             Id = id;
+            Username = username;
+            RegisteredAt = registeredAt ?? DateTime.Now;
         }
 
         public void AddHabit(Habit hb)

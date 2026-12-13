@@ -5,9 +5,9 @@ namespace HabitManager.Maui.Views;
 
 public partial class HabitFormPage : ContentPage  // nokopēts no "UzdevumuParvaldnieks"
 {
-    public HabitFormPage(IHabitProvider hp, IUserService us)
+    public HabitFormPage(IHabitProvider hp)
     {
         InitializeComponent();
-        BindingContext = new HabitFormViewModel(hp, us);
+        BindingContext = new HabitFormViewModel(hp);
     }
 }

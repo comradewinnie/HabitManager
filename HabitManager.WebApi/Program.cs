@@ -363,7 +363,7 @@ app.MapPut("/api/habits/{id}/toggle-status", async (ClaimsPrincipal user, Guid i
                 statusCode: StatusCodes.Status403Forbidden);
 
         await repository.UpdateHabitStatusAsync(id);
-        Results.Ok();
+        return Results.Ok();
     }
     catch (Exception ex)
     {
@@ -397,7 +397,7 @@ app.MapDelete("/api/habits/{id}", async (ClaimsPrincipal user, Guid id, IHabitRe
                 statusCode: StatusCodes.Status403Forbidden);
 
         await repository.DeleteHabitAsync(id);
-        Results.Ok();
+        return Results.Ok();
     }
     catch (Exception ex)
     {

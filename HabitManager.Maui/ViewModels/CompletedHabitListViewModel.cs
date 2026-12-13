@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using HabitManager.Domain;
-using HabitManager.Shared;
+using HabitManager.Shared.Exceptions;
 using HabitManager.Shared.Mappings;
 using HabitManager.Shared.Services;
 using System.Collections.ObjectModel;
@@ -23,6 +23,12 @@ namespace HabitManager.Maui.ViewModels
                 var completedHabits = allHabits.Select(hb => hb.ToDomain()).Where(hb => hb.Status != Status.Archived && hb.WasCompletedToday()).ToList();
                 Habits = new ObservableCollection<Habit>(completedHabits);
             }
+            catch (UnauthorizedApiException ex)
+            {
+                if (ex.HasUserMessage)
+                    await Shell.Current.DisplayAlertAsync("Error", ex.Detail, "OK");
+                Habits.Clear();
+            }
             catch (InvalidOperationException ex)
             {
                 await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
@@ -42,6 +48,11 @@ namespace HabitManager.Maui.ViewModels
 
                 hb.ToggleHabitStatus();
                 Habits.Remove(hb);
+            }
+            catch (UnauthorizedApiException ex)
+            {
+                if (ex.HasUserMessage)
+                    await Shell.Current.DisplayAlertAsync("Error", ex.Detail, "OK");
             }
             catch (InvalidOperationException ex)
             {

@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HabitManager.Domain;
+using HabitManager.Shared.Exceptions;
 using HabitManager.Shared.Services;
 using HabitManager.Shared.Helpers;
 using HabitManager.Models;
@@ -76,6 +77,11 @@ namespace HabitManager.Maui.ViewModels
                 }
 
                 await Shell.Current.GoToAsync("..");
+            }
+            catch (UnauthorizedApiException ex)
+            {
+                if (ex.HasUserMessage)
+                    await Shell.Current.DisplayAlertAsync("Error", ex.Detail, "OK");
             }
             catch (InvalidOperationException ex)  // ja ir validācijas kļūdas vai serveris nav pieejams
             {

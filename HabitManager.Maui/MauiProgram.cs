@@ -2,7 +2,6 @@
 using HabitManager.Maui.ViewModels;
 using HabitManager.Maui.Views;
 using HabitManager.Shared;
-using HabitManager.Shared.Http;
 using HabitManager.Shared.Services;
 using Microsoft.Extensions.Logging;
 using System.Net.Security;
@@ -63,7 +62,7 @@ namespace HabitManager.Maui
                     await MainThread.InvokeOnMainThreadAsync(async () =>
                     {
                         if (Shell.Current is not null)
-                            await Shell.Current.GoToAsync(nameof(LoginPage));
+                            await Shell.Current.GoToAsync($"//{nameof(LoginPage)}");
                     });
                 };
 
@@ -82,12 +81,14 @@ namespace HabitManager.Maui
             builder.Services.AddTransient<ArchivedHabitListViewModel>();
             builder.Services.AddTransient<HabitFormViewModel>();
             builder.Services.AddTransient<HabitDetailsViewModel>();
+            builder.Services.AddTransient<LoginViewModel>();
 
             builder.Services.AddTransient<UncompletedHabitListPage>();
             builder.Services.AddTransient<CompletedHabitListPage>();
             builder.Services.AddTransient<ArchivedHabitListPage>();
             builder.Services.AddTransient<HabitFormPage>();
             builder.Services.AddTransient<HabitDetailsPage>();
+            builder.Services.AddTransient<LoginPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

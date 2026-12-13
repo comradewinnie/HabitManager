@@ -7,6 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Sync\**" />
+    <EmbeddedResource Remove="Sync\**" />
+    <None Include="Sync\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\HabitManager.Domain\HabitManager.Domain.csproj" />
     <ProjectReference Include="..\HabitManager.Models\HabitManager.Models.csproj" />
   </ItemGroup>

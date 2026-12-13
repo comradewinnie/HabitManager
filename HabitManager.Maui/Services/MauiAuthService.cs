@@ -1,4 +1,4 @@
-﻿using HabitManager.Shared;
+﻿using HabitManager.Shared.Services;
 
 namespace HabitManager.Maui.Services;
 

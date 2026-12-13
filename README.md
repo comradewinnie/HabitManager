@@ -52,6 +52,8 @@
 38) Izplānot, kā ievest autorizāciju manā arhitektūrā, un saģenerēt atbilstošo kodu.
 39) Uzzināt, ka pieteicoties nevajag hešot paroli pirms sūtīšanas.
 40) Uzzināt, kā pievienot MAUI augšējā navigācijas joslā papildus elementus.
+41) Uzzināt, kā MAUI pāradresēt lietotāju uz pieteikšanas lapu bez kļūdas parādīšanas.
+42) Uzzināt, kā attēlot pieteikšanas lapu virsu pārējām lapām.
 
 - **kursa GitHub repozitorijs "UzdevumuParvaldnieks" šādām vajadzībām:**
 
@@ -70,3 +72,4 @@
 1) Nerādīt vairākus DisplayAlert vienlaikus ar vienu un to pašu kļūdu.
 2) Izveidot vietnes un programmas dizainu vienā stilā (pogu krāsas, ielādes indikatori).
 3) Loģikā izmantot UTC laiku, bet attēlošanā lokālo.
+4) Pabeigt sinhronizāciju.

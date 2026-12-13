@@ -1,4 +1,5 @@
 ﻿using HabitManager.Domain;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,13 +14,23 @@ namespace HabitManager.Data
                 sp.GetRequiredService<DbContextOptions<AppDbContext>>());
 
             if (context.Users.Any())  // ja datubāzē jau ir lietotāji, testa dati netiks pievienoti
-            {
                 return;
-            }
+
+            var hasher = new PasswordHasher<User>();
 
             // Lietotāji
-            User u1 = new User("demo-user-1");
-            User u2 = new User("demo-user-2");
+            User u1 = new User(
+                id: "demo-user-1",
+                username: "demo",
+                registeredAt: new DateTime(2026, 07, 12, 09, 38, 52)
+            );
+            u1.PasswordHash = hasher.HashPassword(u1, "pass123");
+            User u2 = new User(
+                id: "demo-user-2",
+                username: "johndoe",
+                registeredAt: new DateTime(2026, 11, 29, 22, 20, 10)
+            );
+            u2.PasswordHash = hasher.HashPassword(u2, "johndoe");
 
             // Izpildes ieraksti
             var h1history = new List<CompletionRecord>

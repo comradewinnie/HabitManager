@@ -2,7 +2,7 @@
 using HabitManager.Domain;
 using HabitManager.Maui.Views;
 using HabitManager.Models;
-using HabitManager.Shared;
+using HabitManager.Shared.Exceptions;
 using HabitManager.Shared.Mappings;
 using HabitManager.Shared.Services;
 using System.Collections.ObjectModel;
@@ -30,6 +30,12 @@ namespace HabitManager.Maui.ViewModels
 
                 var uncompletedHabits = allHabits.Select(hb => hb.ToDomain()).Where(h => h.Status != Status.Archived && !h.WasCompletedToday()).ToList();
                 Habits = new ObservableCollection<Habit>(uncompletedHabits);
+            }
+            catch (UnauthorizedApiException ex)
+            {
+                if (ex.HasUserMessage)
+                    await Shell.Current.DisplayAlertAsync("Error", ex.Detail, "OK");
+                Habits.Clear();
             }
             catch (InvalidOperationException ex)
             {
@@ -79,7 +85,7 @@ namespace HabitManager.Maui.ViewModels
                     await _habitProvider.MarkAsCompleteAsync(dto);
 
                     hb.MarkAsComplete(selectedDateTime);
-                    
+
                     if (selectedDateTime.Date == DateTime.Now.Date)
                     {
                         Habits.Remove(hb);  // MI atgādināja, ka vajag noņemt objektu no observable saraksta, lai saraksts uzreiz atjauninātos
@@ -89,6 +95,11 @@ namespace HabitManager.Maui.ViewModels
                 {
                     await Shell.Current.DisplayAlertAsync("Error", "Invalid date or time format.", "OK");
                 }
+            }
+            catch (UnauthorizedApiException ex)
+            {
+                if (ex.HasUserMessage)
+                    await Shell.Current.DisplayAlertAsync("Error", ex.Detail, "OK");
             }
             catch (InvalidOperationException ex)  // ja nav šāda ieraduma vai nav pieejams serveris
             {

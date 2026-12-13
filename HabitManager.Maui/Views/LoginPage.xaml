@@ -3,6 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HabitManager.Maui.Views.LoginPage"
              x:Name="PageForLogin"
+             Shell.TabBarIsVisible="False"
+             Shell.NavBarIsVisible="False"
              Title="Log In">
     <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
         <Label Text="HabitManager" FontSize="28" HorizontalOptions="Center" />
@@ -10,6 +12,6 @@
         <Entry Placeholder="Username" Text="{Binding Username}" />
         <Entry Placeholder="Password" Text="{Binding Password}" IsPassword="True" />
 
-        <Button Text="Log In" Command="{Binding Source={x:Reference PageForLogin}, Path=BindingContext.Login}" CommandParameter="{Binding .}" />
+        <Button Text="Log In" Command="{Binding Source={x:Reference PageForLogin}, Path=BindingContext.LoginCommand}" CommandParameter="{Binding .}" />
     </VerticalStackLayout>
 </ContentPage>

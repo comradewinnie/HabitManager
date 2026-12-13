@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HabitManager.Domain;
+using HabitManager.Shared.Exceptions;
 using HabitManager.Shared.Services;
 using HabitManager.Maui.Views;
 using HabitManager.Shared.Mappings;
@@ -48,6 +49,11 @@ namespace HabitManager.Maui.ViewModels
                 OnPropertyChanged(nameof(Hb));
                 OnPropertyChanged(nameof(ArchiveButtonText));
             }
+            catch (UnauthorizedApiException ex)
+            {
+                if (ex.HasUserMessage)
+                    await Shell.Current.DisplayAlertAsync("Error", ex.Detail, "OK");
+            }
             catch (InvalidOperationException ex)
             {
                 await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
@@ -75,6 +81,11 @@ namespace HabitManager.Maui.ViewModels
 
                 await Shell.Current.GoToAsync("..");
             }
+            catch (UnauthorizedApiException ex)
+            {
+                if (ex.HasUserMessage)
+                    await Shell.Current.DisplayAlertAsync("Error", ex.Detail, "OK");
+            }
             catch (InvalidOperationException ex)  // ja nav šāda ieraduma vai nav pieejams serveris
             {
                 await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
@@ -91,6 +102,11 @@ namespace HabitManager.Maui.ViewModels
                 var reloadedDto = await _hp.GetHabitAsync(Hb.Id);
 
                 Hb = reloadedDto.ToDomain();
+            }
+            catch (UnauthorizedApiException ex)
+            {
+                if (ex.HasUserMessage)
+                    await Shell.Current.DisplayAlertAsync("Error", ex.Detail, "OK");
             }
             catch (InvalidOperationException ex)
             {

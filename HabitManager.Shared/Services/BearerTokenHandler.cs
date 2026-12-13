@@ -1,7 +1,7 @@
 ﻿using System.Net;
 using System.Net.Http.Headers;
 
-namespace HabitManager.Shared.Http;
+namespace HabitManager.Shared.Services;
 
 public sealed class BearerTokenHandler : DelegatingHandler  // saģenerēja MI, lai automātiski pievienotu tokenu pie katra pieprasījuma serverim
 {

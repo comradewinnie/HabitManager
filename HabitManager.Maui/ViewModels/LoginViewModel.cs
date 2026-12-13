@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HabitManager.Maui.Views;
-using HabitManager.Shared;
+using HabitManager.Shared.Services;
 
 namespace HabitManager.Maui.ViewModels;
 
@@ -32,7 +32,7 @@ public partial class LoginViewModel : ObservableObject  // saģenerēja MI
         try
         {
             await _authService.LoginAsync(Username.Trim(), Password);  // MI ieteica Trim(), lai noņemtu kļūdainas atstarpes sākumā/beigās
-            await Shell.Current.GoToAsync(nameof(UncompletedHabitListPage));
+            await Shell.Current.GoToAsync($"//{nameof(UncompletedHabitListPage)}");
         }
         catch (Exception ex)
         {

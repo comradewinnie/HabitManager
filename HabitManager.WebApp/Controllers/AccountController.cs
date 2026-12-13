@@ -1,4 +1,4 @@
-﻿using HabitManager.Shared;
+﻿using HabitManager.Shared.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HabitManager.WebApp.Controllers;
@@ -12,14 +12,14 @@ public class AccountController : Controller  // saģenerēja MI
         _authService = authService;
     }
 
-    // GET: /Login
+    // GET: /Account/Login
     public IActionResult Login(string? returnUrl = null)
     {
         ViewData["ReturnUrl"] = returnUrl;
         return View();
     }
 
-    // POST: /Login
+    // POST: /Account/Login
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(string username, string password, string? returnUrl = null)
@@ -48,7 +48,7 @@ public class AccountController : Controller  // saģenerēja MI
         }
     }
 
-    // POST: /Logout
+    // POST: /Account/Logout
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()

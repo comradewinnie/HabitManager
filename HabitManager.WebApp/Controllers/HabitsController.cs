@@ -6,13 +6,17 @@ using HabitManager.Shared.Services;
 using HabitManager.WebApp.Models;
 using Microsoft.AspNetCore.Mvc;
 
+namespace HabitManager.WebApp.Controllers;
+
 public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldnieks" piemēra
 {
     private IHabitProvider _hp;
+    private IAuthService _authService;
 
-    public HabitsController(IHabitProvider hp, IUserService us)
+    public HabitsController(IHabitProvider hp, IAuthService authService)
     {
         _hp = hp;
+        _authService = authService;
     }
 
     // GET: /Habits
@@ -24,6 +28,10 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
 
             var uncompletedHabits = allHabits.Select(hb => hb.ToDomain()).Where(h => h.Status != Status.Archived && !h.WasCompletedToday()).ToList();
             return View(uncompletedHabits);
+        }
+        catch (InvalidOperationException) when (HttpContext.Items.ContainsKey("UnauthorizedApiCall"))
+        {
+            throw; // nepieciešams, lai strādātu RedirectOnUnauthorizedApiFilter
         }
         catch (InvalidOperationException ex)
         {
@@ -42,6 +50,10 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
             var archivedHabits = allHabits.Where(hb => hb.Status == Status.Archived).Select(hb => hb.ToDomain()).ToList();
             return View(archivedHabits);
         }
+        catch (InvalidOperationException) when (HttpContext.Items.ContainsKey("UnauthorizedApiCall"))
+        {
+            throw;
+        }
         catch (InvalidOperationException ex)
         {
             ViewBag.Error = ex.Message;
@@ -59,6 +71,10 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
             var completedHabits = allHabits.Select(hb => hb.ToDomain()).Where(hb => hb.Status != Status.Archived && hb.WasCompletedToday()).ToList();
             return View(completedHabits);
         }
+        catch (InvalidOperationException) when (HttpContext.Items.ContainsKey("UnauthorizedApiCall"))
+        {
+            throw;
+        }
         catch (InvalidOperationException ex)
         {
             ViewBag.Error = ex.Message;
@@ -75,6 +91,10 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
             var hb = dto.ToDomain();
             return View(hb);
         }
+        catch (InvalidOperationException) when (HttpContext.Items.ContainsKey("UnauthorizedApiCall"))
+        {
+            throw;
+        }
         catch (InvalidOperationException ex)
         {
             TempData["Error"] = ex.Message;
@@ -83,8 +103,11 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
     }
 
     // GET: /Habits/Create
-    public IActionResult Create()
+    public async Task<IActionResult> Create()
     {
+        if (!await _authService.IsAuthenticatedAsync())
+            return RedirectToAction("Login", "Account");
+
         return View(new HabitFormModel());
     }
 
@@ -111,6 +134,10 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
             TempData["Success"] = "Habit created.";
             return RedirectToAction(nameof(Index));
         }
+        catch (InvalidOperationException) when (HttpContext.Items.ContainsKey("UnauthorizedApiCall"))
+        {
+            throw;
+        }
         catch (InvalidOperationException ex)
         {
             ModelState.AddModelError(string.Empty, ex.Message);
@@ -135,6 +162,10 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
             };
 
             return View(model);
+        }
+        catch (InvalidOperationException) when (HttpContext.Items.ContainsKey("UnauthorizedApiCall"))
+        {
+            throw;
         }
         catch (InvalidOperationException ex)
         {
@@ -170,6 +201,10 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
             TempData["Success"] = "Habit updated.";
             return RedirectToAction(nameof(Details), new { id });
         }
+        catch (InvalidOperationException) when (HttpContext.Items.ContainsKey("UnauthorizedApiCall"))
+        {
+            throw;
+        }
         catch (InvalidOperationException ex)
         {
             ModelState.AddModelError(string.Empty, ex.Message);
@@ -186,6 +221,10 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
         {
             await _hp.ToggleHabitStatusAsync(id);
             TempData["Success"] = "Habit status changed.";
+        }
+        catch (InvalidOperationException) when (HttpContext.Items.ContainsKey("UnauthorizedApiCall"))
+        {
+            throw;
         }
         catch (InvalidOperationException ex)
         {
@@ -219,6 +258,10 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
             TempData["Success"] = "Habit marked as completed.";
             return RedirectToAction(nameof(Index));
         }
+        catch (InvalidOperationException) when (HttpContext.Items.ContainsKey("UnauthorizedApiCall"))
+        {
+            throw;
+        }
         catch (InvalidOperationException ex)
         {
             TempData["Error"] = ex.Message;
@@ -237,6 +280,10 @@ public class HabitsController : Controller  // adaptēts pēc "UzdevumuParvaldni
 
             TempData["Success"] = "Habit deleted.";
             return RedirectToAction(nameof(Index));
+        }
+        catch (InvalidOperationException) when (HttpContext.Items.ContainsKey("UnauthorizedApiCall"))
+        {
+            throw;
         }
         catch (InvalidOperationException ex)
         {

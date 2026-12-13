@@ -8,7 +8,7 @@
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Log out"
              IconImageSource="exit.png"
-             Command="{Binding Source={x:Reference ArchivedPage}, Path=BindingContext.Logout}"
+             Command="{Binding Source={x:Reference CompletedPage}, Path=BindingContext.LogoutCommand}"
              CommandParameter="{Binding .}" />
     </ContentPage.ToolbarItems>
     <ContentPage.Resources>

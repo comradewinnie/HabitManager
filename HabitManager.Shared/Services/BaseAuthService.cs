@@ -2,7 +2,7 @@
 using HabitManager.Shared.Helpers;
 using System.Net.Http.Json;
 
-namespace HabitManager.Shared;
+namespace HabitManager.Shared.Services;
 
 public abstract class BaseAuthService : IAuthService  // saģenerēja MI
 {

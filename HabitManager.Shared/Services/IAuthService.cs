@@ -1,4 +1,4 @@
-﻿namespace HabitManager.Shared;
+﻿namespace HabitManager.Shared.Services;
 
 public interface IAuthService  // saģenerēja MI
 {

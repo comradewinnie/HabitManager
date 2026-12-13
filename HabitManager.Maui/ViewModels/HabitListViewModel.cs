@@ -1,10 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HabitManager.Domain;
-using HabitManager.Shared.Services;
 using HabitManager.Maui.Views;
+using HabitManager.Shared.Services;
 using System.Collections.ObjectModel;
-using HabitManager.Shared;
 
 namespace HabitManager.Maui.ViewModels
 {
@@ -41,7 +40,7 @@ namespace HabitManager.Maui.ViewModels
         private async Task LogoutAsync()
         {
             await _authService.LogoutAsync();
-            await Shell.Current.GoToAsync(nameof(LoginPage));
+            await Shell.Current.GoToAsync($"//{nameof(LoginPage)}");
         }
     }
 }

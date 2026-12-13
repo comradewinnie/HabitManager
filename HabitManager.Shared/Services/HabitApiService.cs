@@ -1,4 +1,5 @@
 ﻿using HabitManager.Models;
+using HabitManager.Shared.Exceptions;
 using HabitManager.Shared.Helpers;
 using System.Diagnostics;
 using System.Net.Http.Json;
@@ -23,6 +24,12 @@ namespace HabitManager.Shared.Services
 
                 if (!response.IsSuccessStatusCode)  // ja nebija izveidots
                 {
+                    if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    {
+                        var detail = await HttpResponseErrorHelper.ReadErrorMessageAsync(response, includeStatusFallback: false);
+                        throw new UnauthorizedApiException(detail);
+                    }
+
                     var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                     throw new InvalidOperationException(errorMsg);
                 }
@@ -51,6 +58,12 @@ namespace HabitManager.Shared.Services
 
                 if (!response.IsSuccessStatusCode)
                 {
+                    if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    {
+                        var detail = await HttpResponseErrorHelper.ReadErrorMessageAsync(response, includeStatusFallback: false);
+                        throw new UnauthorizedApiException(detail);
+                    }
+
                     var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                     throw new InvalidOperationException(errorMsg);
                 }
@@ -79,6 +92,12 @@ namespace HabitManager.Shared.Services
 
                 if (response.IsSuccessStatusCode)
                     return await response.Content.ReadFromJsonAsync<HabitDto>();
+
+                if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                {
+                    var detail = await HttpResponseErrorHelper.ReadErrorMessageAsync(response, includeStatusFallback: false);
+                    throw new UnauthorizedApiException(detail);
+                }
 
                 var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                 throw new InvalidOperationException(errorMsg);
@@ -111,6 +130,12 @@ namespace HabitManager.Shared.Services
                               ?? new List<CompletionRecordDto>();
 
                     return history;
+                }
+
+                if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                {
+                    var detail = await HttpResponseErrorHelper.ReadErrorMessageAsync(response, includeStatusFallback: false);
+                    throw new UnauthorizedApiException(detail);
                 }
 
                 var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);  // ja nesaņēmām
@@ -146,6 +171,12 @@ namespace HabitManager.Shared.Services
                     return habits;
                 }
 
+                if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                {
+                    var detail = await HttpResponseErrorHelper.ReadErrorMessageAsync(response, includeStatusFallback: false);
+                    throw new UnauthorizedApiException(detail);
+                }
+
                 var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                 throw new InvalidOperationException(errorMsg);
             }
@@ -173,6 +204,12 @@ namespace HabitManager.Shared.Services
 
                 if (!response.IsSuccessStatusCode)
                 {
+                    if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    {
+                        var detail = await HttpResponseErrorHelper.ReadErrorMessageAsync(response, includeStatusFallback: false);
+                        throw new UnauthorizedApiException(detail);
+                    }
+
                     var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                     throw new InvalidOperationException(errorMsg);
                 }
@@ -201,6 +238,12 @@ namespace HabitManager.Shared.Services
 
                 if (!response.IsSuccessStatusCode)
                 {
+                    if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    {
+                        var detail = await HttpResponseErrorHelper.ReadErrorMessageAsync(response, includeStatusFallback: false);
+                        throw new UnauthorizedApiException(detail);
+                    }
+
                     var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                     throw new InvalidOperationException(errorMsg);
                 }
@@ -229,6 +272,12 @@ namespace HabitManager.Shared.Services
 
                 if (!response.IsSuccessStatusCode)
                 {
+                    if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    {
+                        var detail = await HttpResponseErrorHelper.ReadErrorMessageAsync(response, includeStatusFallback: false);
+                        throw new UnauthorizedApiException(detail);
+                    }
+
                     var errorMsg = await HttpResponseErrorHelper.ReadErrorMessageAsync(response);
                     throw new InvalidOperationException(errorMsg);
                 }
