@@ -1,26 +1,35 @@
-﻿@model HabitManager.WebApp.Models.LoginModel
+﻿@* saģenerēja MI *@
+
+@model HabitManager.WebApp.Models.LoginModel
 @{
     ViewData["Title"] = "Log In";
     var returnUrl = ViewData["ReturnUrl"] as string;
 }
 
-<form asp-action="Login" asp-controller="Account" method="post">
-    <input type="hidden" name="returnUrl" value="@returnUrl" />
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form asp-action="Login" asp-controller="Account" method="post">
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
 
-    <div style="margin-bottom: 10px;">
-        <label asp-for="Username">Username</label><br />
-        <input asp-for="Username" type="text" />
+                    <div class="mb-3">
+                        <label asp-for="Username" class="form-label">Username</label>
+                        <input asp-for="Username" type="text" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" type="password" class="form-control" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Log In</button>
+                </form>
+            </div>
+        </div>
+
+        <p class="text-center mt-3 mb-0">
+            <a asp-action="Register" asp-controller="Account" asp-route-returnUrl="@returnUrl">Don't have an account?</a>
+        </p>
     </div>
-
-    <div style="margin-bottom: 10px;">
-        <label asp-for="Password">Password</label><br />
-        <input asp-for="Password" type="password" />
-    </div>
-
-    <button type="submit" class="btn btn-primary">Log In</button>
-</form>
-
-<p style="margin-top: 12px;">
-    Don't have an account?
-    <a asp-action="Register" asp-controller="Account" asp-route-returnUrl="@returnUrl">Register</a>
-</p>
+</div>

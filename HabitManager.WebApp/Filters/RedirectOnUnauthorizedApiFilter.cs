@@ -9,7 +9,10 @@ public sealed class RedirectOnUnauthorizedApiFilter : IAsyncExceptionFilter  // 
     {
         if (context.HttpContext.Items.ContainsKey("UnauthorizedApiCall"))  // ķeram izņēmumu un pārbaudam, vai ir šāds karogs pieprasījumā
         {
-            context.Result = new RedirectToActionResult("Login", "Account", null);  // uz metodi Login kontrollerā AccountController
+            var request = context.HttpContext.Request;
+            var returnUrl = request.Path + request.QueryString;
+
+            context.Result = new RedirectToActionResult("Login", "Account", new { returnUrl });  // uz metodi Login kontrollerā AccountController
             context.ExceptionHandled = true;
         }
 

@@ -31,8 +31,8 @@
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse flex-grow-0">
-                    <ul class="navbar-nav ms-auto">
+                <div class="navbar-collapse collapse flex-grow-0 align-items-center">
+                    <ul class="navbar-nav ms-auto align-items-center">
                         @if (isAuthenticated)
                         {
                             <li class="nav-item">
@@ -46,7 +46,7 @@
                             </li>
                             <li class="nav-item">
                                 <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                                    <button class="nav-link btn btn-link text-dark border-0" type="submit">Log Out</button>
+                                    <button class="btn btn-sm btn-outline-secondary mx-2" type="submit">Log Out</button>
                                 </form>
                             </li>
                         }

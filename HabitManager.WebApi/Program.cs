@@ -101,7 +101,7 @@ app.UseAuthorization();
 app.MapPost("/api/auth/register", async (RegisterDto dto, IUserRepository repository) =>
 {
     var existingUser = await repository.GetUserAsync(dto.Username);
-    if (existingUser is null)
+    if (existingUser is not null)
         return Results.Problem(
                 detail: "This username is already taken.",
                 statusCode: StatusCodes.Status409Conflict);

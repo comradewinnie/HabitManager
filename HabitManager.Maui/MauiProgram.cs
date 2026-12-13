@@ -91,6 +91,7 @@ namespace HabitManager.Maui
             builder.Services.AddTransient<HabitDetailsPage>();
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RegisterPage>();
+            builder.Services.AddTransient<StartupPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

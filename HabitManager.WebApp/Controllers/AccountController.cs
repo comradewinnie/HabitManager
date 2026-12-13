@@ -14,8 +14,11 @@ public class AccountController : Controller  // saģenerēja MI
     }
 
     // GET: /Account/Register
-    public IActionResult Register(string? returnUrl = null)
+    public async Task<IActionResult> Register(string? returnUrl = null)
     {
+        if (await _authService.IsAuthenticatedAsync())
+            return RedirectToAction("Index", "Habits");
+
         ViewData["ReturnUrl"] = returnUrl;
         return View(new RegisterModel());
     }
@@ -25,6 +28,9 @@ public class AccountController : Controller  // saģenerēja MI
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterModel model, string? returnUrl = null)
     {
+        if (await _authService.IsAuthenticatedAsync())
+            return RedirectToAction("Index", "Habits");
+
         var trimmedUsername = model.Username?.Trim() ?? string.Empty;
 
         if (string.IsNullOrWhiteSpace(trimmedUsername) || trimmedUsername.Length < 3 || trimmedUsername.Length > 30)
@@ -59,8 +65,11 @@ public class AccountController : Controller  // saģenerēja MI
     }
 
     // GET: /Account/Login
-    public IActionResult Login(string? returnUrl = null)
+    public async Task<IActionResult> Login(string? returnUrl = null)
     {
+        if (await _authService.IsAuthenticatedAsync())
+            return RedirectToAction("Index", "Habits");
+
         ViewData["ReturnUrl"] = returnUrl;
         return View(new LoginModel());
     }
@@ -70,6 +79,9 @@ public class AccountController : Controller  // saģenerēja MI
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginModel model, string? returnUrl = null)
     {
+        if (await _authService.IsAuthenticatedAsync())
+            return RedirectToAction("Index", "Habits");
+
         if (string.IsNullOrWhiteSpace(model.Username) || string.IsNullOrWhiteSpace(model.Password))
         {
             ViewBag.Error = "Enter username and password.";

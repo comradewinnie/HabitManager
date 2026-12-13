@@ -7,7 +7,7 @@
              Shell.NavBarIsVisible="False"
              Title="Log In">
     <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
-        <Label Text="Welcome to HabitManager" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+        <Label Text="Welcome to HabitManager" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
 
         <Entry Placeholder="Username" Text="{Binding Username}" />
         <Entry Placeholder="Password" Text="{Binding Password}" IsPassword="True" />

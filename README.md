@@ -1,6 +1,5 @@
 **Pieņēmumi:**
 
-- Rādās tikai savi (demo-user-1) ieradumi.
 - MAUI lietotne testēta uz Android, tīmekļa vietne uz Chrome.
 - Datubāzes migrācija un testa datu pievienošana izpildās automātiski, palaižot HabitManager.WebApi projektu.
 - API serveris piesaistīts 0.0.0.0.

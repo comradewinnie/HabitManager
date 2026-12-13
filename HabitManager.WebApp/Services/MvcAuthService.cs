@@ -15,7 +15,7 @@ public sealed class MvcAuthService : BaseAuthService  // saģenerēja MI
 
     public override Task<string?> GetTokenAsync()
     {
-        var session = _httpContextAccessor.HttpContext?.Session;  // glabājam tokenu sesijā
+        var session = _httpContextAccessor.HttpContext?.Session;  // glabājam tokenu sesijā (nodzēšas pēc HabitManager.WebApp.exe pārstartēšanas)
         var token = session?.GetString(TokenSessionKey);
         return Task.FromResult(token);
     }
