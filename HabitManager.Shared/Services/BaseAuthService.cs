@@ -97,9 +97,7 @@ public abstract class BaseAuthService : IAuthService  // saģenerēja MI
         }
     }
 
-    public Task LogoutAsync() => ClearTokenAsync();
-
-    public abstract Task<string?> GetTokenAsync();
+    public Task LogoutAsync() => ClearTokenAsync(); 
 
     public async Task<bool> IsAuthenticatedAsync()
     {
@@ -108,6 +106,7 @@ public abstract class BaseAuthService : IAuthService  // saģenerēja MI
     }
 
     // Iekšējās realizācijas detaļas:
+    public abstract Task<string?> GetTokenAsync();
     protected abstract Task SaveTokenAsync(string token);
     protected abstract Task ClearTokenAsync();
 }

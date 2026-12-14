@@ -72,3 +72,4 @@
 2) Izveidot vietnes un programmas dizainu vienā stilā (pogu krāsas, ielādes indikatori).
 3) Loģikā izmantot UTC laiku, bet attēlošanā lokālo.
 4) Pabeigt sinhronizāciju.
+5) Novērst situāciju, kad pieprasījumā ikviens var nolasīt paroli.

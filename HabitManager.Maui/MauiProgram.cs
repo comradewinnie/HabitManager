@@ -1,7 +1,6 @@
 ﻿using HabitManager.Maui.Services;
 using HabitManager.Maui.ViewModels;
 using HabitManager.Maui.Views;
-using HabitManager.Shared;
 using HabitManager.Shared.Services;
 using Microsoft.Extensions.Logging;
 using System.Net.Security;

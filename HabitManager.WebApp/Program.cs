@@ -1,4 +1,3 @@
-using HabitManager.Shared;
 using HabitManager.Shared.Services;
 using HabitManager.WebApp.Filters;
 using HabitManager.WebApp.Services;
@@ -61,7 +60,10 @@ var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
+    {
+        context.Response.StatusCode = 500;
+    }));
     app.UseHsts();
 }
 
@@ -73,9 +75,11 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+app.MapGet("/", () => Results.Redirect("/account/login"));
+
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Account}/{action=Login}/{id?}")
     .WithStaticAssets();
 
 app.Run();
